@@ -37,6 +37,9 @@ Une ligne par étape, remplie pendant le travail.
 | 12:21 | 1 | Filled the blanks | Which html tag to use | Browsing www.w3schools.com/tags/ |
 | 13:20 | 1 | Added the 3 other equipments | None | |
 | 13:23 | 1 | Passed the List page to a validator | `<a>` is not allowed inside `<menu>` | Browsed w3schools once again, I forgor `<nav>` existed... |
+| 13:43 | 1 | Réponses aux questions de Part 1 | Is there more to `thead/tbody` other than code readability | Recherche google |
+| | - | | | |
+| | - | | | |
 | | - | | | |
 | | - | | | |
 
@@ -44,7 +47,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : 
+> - `meta viewport`: viewport est la partie visible d'une page pour un user et dont la valeur varie selon l'appareil utilisé. En gros, elle sert à contrôler les dimensions et le scaling/la mise à l'échelle d'une page. Sans elle les mobile devices supposent qu'une page est conçue uniquement pour un affichage desktop et affiche la page en petit et dézoomé, donc elle est indispensable pour un responsive web design
+> - `thead/tbody`: à mon avis, c'est surtout pour une question d'aisance de visibilité/lecture dans le code. Mais selon les recherches Google, les séparer permet de les manipuler de manière beaucoup plus flexible en terme de styling CSS, JS
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
