@@ -42,7 +42,7 @@ Une ligne par étape, remplie pendant le travail.
 | 13:58 | 2 | Filled the blanks | None | |
 | 14:01 | 2 | Réponses aux questions de Part 2 | None | |
 | 14:21 | 3 | Adding Bootstrap cdn in list & form pages | None | |
-| | - | | | |
+| 14:25 | 3 | Styling the pages | Reading the Bootstrap doc, trying to figure out how we are supposed to use it | Forcing myself to read more (spent 3h adjusting and testing class names just to get an okayish result...yikes) |
 | | - | | | |
 | | - | | | |
 | | - | | | |
