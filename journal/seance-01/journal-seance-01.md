@@ -46,6 +46,7 @@ Une ligne par étape, remplie pendant le travail.
 | 17:44 | 4 | Testing responsiveness: Took screenshots of each pages at 360px, 768px, 1280px | None | |
 | 17:50 | 4 | Réponses aux questions de Part 4 | None | |
 | 17:53 | 5 | Built the detail page selon la maquette du TP-seance-01.md | None | |
+| 18:25 | 6 | Override Bootstrap color Primary & Success color: using ITU's color palette instead | Conversion hex en rgb + Hover color | Looked up pour un converteur hex vers rgb sur Google + Using a slightly darker tone of the Primary for the Hover |
 
 ### Questions posées par le TP
 
@@ -69,29 +70,7 @@ Une ligne par étape, remplie pendant le travail.
 
 ## 3. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
-### Échange n° 1
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+Aucun usage
 
 ---
 
