@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003082 |
 | **Nom et prénom** | ANDRIAMANANTENA Ryan |
 | **Date** | 21/12/26 |
-| **Durée réelle** | |
-| **Dépôt public** | |
+| **Durée réelle** | Environ 4-5h en continu sans compté les breaks |
+| **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `22:10 - Filling the rest of the journal` |
 
 ---
 
@@ -78,25 +78,16 @@ Aucun usage
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| HTML Validator (`liste.html:14`): Unclosed element `<div>`| un div dans `<nav>` n'était pas correctement clos | ajouter `</div>` à ligne 23 | be more careful and attentive (?) |
 
 ---
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
-
-Pour le défi C (Tailwind), complétez la comparaison :
-
-| Critère | Bootstrap | Tailwind |
-|---|---|---|
-| Nombre de classes sur la page liste | | |
-| Lisibilité du HTML | | |
-| Rapidité pour obtenir un premier résultat | | |
-| Liberté de personnalisation | | |
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : identifier quelles classes utilisent primary et success puis dans `styles.css`, redefinir dans un bloc `:route` les couleurs de `--bs-primary`, `--bs-success`. Dans `.btn-primary` redefinir `--bs-btn-bg`; les conversions hex to rgb sont passées par https://htmlcolorcodes.com/hex-to-rgb/
+- **Résultat** : `journal/seance-01/captures/S1-ITU_Color 2026-12-21.png`
+- **Limites constatées** : -
 
 ---
 
@@ -104,55 +95,55 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> `header`: zone d'introduction en haut de page avec le titre et la navigation; `nav`: regroupe les liens de navigation, `main`: le contenu principal/propre de la page; `footer` est la zone de fin de page
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> Une fois le `for` du `label` relié avec l'`id` d'un champ, cliquer sur le texte du label mettra le focus/curseur dans le champ auquel il est lié
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> à 500px la largeur est inférieure à `md` (768px) donc col-md-6 n'a pas d'effet. Avec 900px, puisque ça dépasse `md`, col-md-6 est appliqué et la largeur de la ligne est divisé en 12 colonnes, 6/12 sont ensuite occupées.
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> Le premier a un max width qui change à chaque breakpoint (sm, md, lg, etc) + des margins auto, ce changement + margin auto fait que les élements restent centered. Le second n'a pas de max width mais prend toujours le width entier
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> La priorité depend de celle qui est importé en dernier. Dans le code actuel on importe Bootstrap puis `style.css`, c'est pour ça que `style.css` prend le dessus
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> D'un côté, en utiliser un permet de garder des résultats cohésifs entre les pages et un gain de temps sur le long terme. D'un autre elle peuvent être assez restrictives niveau personalisation/customisation. Avec Bootstrap, de mon expérience, il est assez obvious de reconnaître si un site web l'utilise en regardant comment les éléments sont stylized en globalité. Donc c'est un "gain de temps" au prix d'une liberté de customisation plus poussée. Ceci dit rien n'empêche d'utiliser à la fois le CSS normal et quelques pincées de Tailwind ou Bootstrap...il me semble
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
-- **Question à poser en début de séance 2** :
+- **Une notion maintenant claire** : Test Responsive
+- **Une notion encore floue** : Bootstrap grid system
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : -
+- **Part du travail assistée par l'IA** (estimation en %) : 0
+- **Question à poser en début de séance 2** : -
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
+| Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
 ## 8. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur
+- [x] Pages validées sans erreur
 - [x] Numéro ETU renseigné en tête de journal
 - [x] Journal placé dans `journal/seance-01/` du dépôt public
-- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
-- [ ] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
+- [x] Sources placées dans `seance-01/`, commits poussés
+- [x] Tag `seance-01` créé et poussé
