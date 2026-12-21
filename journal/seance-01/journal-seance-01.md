@@ -45,7 +45,7 @@ Une ligne par étape, remplie pendant le travail.
 | 14:25 | 3 | Styling the pages | Reading the Bootstrap doc, trying to figure out how we are supposed to use it | Forcing myself to read more (spent 3h adjusting and testing class names just to get an okayish result...yikes) |
 | 17:44 | 4 | Testing responsiveness: Took screenshots of each pages at 360px, 768px, 1280px | None | |
 | 17:50 | 4 | Réponses aux questions de Part 4 | None | |
-| | - | | | |
+| 17:53 | 5 | Built the detail page selon la maquette du TP-seance-01.md | None | |
 
 ### Questions posées par le TP
 
