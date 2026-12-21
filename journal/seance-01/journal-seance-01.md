@@ -32,12 +32,13 @@ Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| 11:41 | 1 | Create repo + initial commit | None | |
+| 11:53 | 1 | Pasted the provided code in the TP-seance-01.md | None | |
+| 12:21 | 1 | Filled the blanks | Which html tag to use | Browsing www.w3schools.com/tags/ |
+| | - | | | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
 
 ### Questions posées par le TP
 
