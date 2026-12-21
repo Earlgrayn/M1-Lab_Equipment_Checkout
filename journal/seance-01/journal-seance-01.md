@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU003082 |
 | **Nom et prénom** | ANDRIAMANANTENA Ryan |
 | **Date** | 21/12/26 |
-| **Durée réelle** | Environ 4-5h en continu sans compté les breaks |
+| **Durée réelle** | Environ 4-5h en continu sans compter les breaks |
 | **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
 | **Dernier commit** | `22:10 - Filling the rest of the journal` |
@@ -115,7 +115,7 @@ Aucun usage
 
 **6. Intérêt et coût d'un framework CSS**
 
-> D'un côté, en utiliser un permet de garder des résultats cohésifs entre les pages et un gain de temps sur le long terme. D'un autre elle peuvent être assez restrictives niveau personalisation/customisation. Avec Bootstrap, de mon expérience, il est assez obvious de reconnaître si un site web l'utilise en regardant comment les éléments sont stylized en globalité. Donc c'est un "gain de temps" au prix d'une liberté de customisation plus poussée. Ceci dit rien n'empêche d'utiliser à la fois le CSS normal et quelques pincées de Tailwind ou Bootstrap...il me semble
+> D'un côté, en utiliser un permet de garder des résultats cohésifs entre les pages et un gain de temps sur le long terme. D'un autre ils peuvent être assez restrictives niveau personnalisation/customisation. Avec Bootstrap, de mon expérience, il est assez obvious de reconnaître si un site web l'utilise en regardant le style global des éléments. Donc c'est un "gain de temps" au prix d'une liberté de customisation plus limitée. Ceci dit rien n'empêche d'utiliser à la fois le CSS normal et quelques pincées de Tailwind ou Bootstrap...il me semble
 
 ---
 
