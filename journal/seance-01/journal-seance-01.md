@@ -40,7 +40,7 @@ Une ligne par étape, remplie pendant le travail.
 | 13:43 | 1 | Réponses aux questions de Part 1 | Is there more to `thead/tbody` other than code readability | Recherche google |
 | 13:55 | 2 | Pasted the provided code in the TP-seance-01.md | None | |
 | 13:58 | 2 | Filled the blanks | None | |
-| | - | | | |
+| 14:01 | 2 | Réponses aux questions de Part 2 | None | |
 | | - | | | |
 | | - | | | |
 
@@ -55,6 +55,8 @@ Une ligne par étape, remplie pendant le travail.
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse :
+> - `id VS name`: de mémoire, les deux sont des identifiants. Le premier est destiné à être utilisé que par UN seul élément dans le document HTML alors que le second peut être utilisé par un ou plusieurs éléments HTML. Réutilisé le même `id` dans le même document montrera une erreur
+> - Celle utilisé en PHP est `name` car elle sert de clé pour `$_POST[]` et `$_GET[]`. Dans un formulaire, le browser envoie uniquement les valeurs des fields qui ont l'attribut `name`
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
