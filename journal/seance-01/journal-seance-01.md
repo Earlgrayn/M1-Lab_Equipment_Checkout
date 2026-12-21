@@ -41,6 +41,9 @@ Une ligne par étape, remplie pendant le travail.
 | 13:55 | 2 | Pasted the provided code in the TP-seance-01.md | None | |
 | 13:58 | 2 | Filled the blanks | None | |
 | 14:01 | 2 | Réponses aux questions de Part 2 | None | |
+| 14:21 | 3 | Adding Bootstrap cdn in list & form pages | None | |
+| | - | | | |
+| | - | | | |
 | | - | | | |
 | | - | | | |
 
