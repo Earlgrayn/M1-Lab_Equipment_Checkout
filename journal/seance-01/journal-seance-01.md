@@ -36,7 +36,7 @@ Une ligne par étape, remplie pendant le travail.
 | 11:53 | 1 | Pasted the provided code in the TP-seance-01.md | None | |
 | 12:21 | 1 | Filled the blanks | Which html tag to use | Browsing www.w3schools.com/tags/ |
 | 13:20 | 1 | Added the 3 other equipments | None | |
-| | - | | | |
+| 13:23 | 1 | Passed the List page to a validator | `<a>` is not allowed inside `<menu>` | Browsed w3schools once again, I forgor `<nav>` existed... |
 | | - | | | |
 | | - | | | |
 
