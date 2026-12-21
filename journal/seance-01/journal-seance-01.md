@@ -43,8 +43,8 @@ Une ligne par étape, remplie pendant le travail.
 | 14:01 | 2 | Réponses aux questions de Part 2 | None | |
 | 14:21 | 3 | Adding Bootstrap cdn in list & form pages | None | |
 | 14:25 | 3 | Styling the pages | Reading the Bootstrap doc, trying to figure out how we are supposed to use it | Forcing myself to read more (spent 3h adjusting and testing class names just to get an okayish result...yikes) |
-| | - | | | |
-| | - | | | |
+| 17:44 | 4 | Testing responsiveness: Took screenshots of each pages at 360px, 768px, 1280px | None | |
+| 17:50 | 4 | Réponses aux questions de Part 4 | None | |
 | | - | | | |
 
 ### Questions posées par le TP
@@ -63,7 +63,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse : Elle se replie si la largeur est en dessous de 576px (`sm`) et la classe responsable de ce seuil est `navbar-expand-sm`
 
 ---
 
