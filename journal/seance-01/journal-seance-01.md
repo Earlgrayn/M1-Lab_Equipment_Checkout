@@ -39,7 +39,7 @@ Une ligne par étape, remplie pendant le travail.
 | 13:23 | 1 | Passed the List page to a validator | `<a>` is not allowed inside `<menu>` | Browsed w3schools once again, I forgor `<nav>` existed... |
 | 13:43 | 1 | Réponses aux questions de Part 1 | Is there more to `thead/tbody` other than code readability | Recherche google |
 | 13:55 | 2 | Pasted the provided code in the TP-seance-01.md | None | |
-| | - | | | |
+| 13:58 | 2 | Filled the blanks | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
