@@ -41,6 +41,9 @@ Une ligne par étape, remplie pendant le travail.
 | 13:55 | 2 | Pasted the provided code in the TP-seance-01.md | None | |
 | 13:58 | 2 | Filled the blanks | None | |
 | 14:01 | 2 | Réponses aux questions de Part 2 | None | |
+| 14:21 | 3 | Adding Bootstrap cdn in list & form pages | None | |
+| 14:25 | 3 | Styling the pages | Reading the Bootstrap doc, trying to figure out how we are supposed to use it | Forcing myself to read more (spent 3h adjusting and testing class names just to get an okayish result...yikes) |
+| | - | | | |
 | | - | | | |
 | | - | | | |
 
@@ -55,7 +58,7 @@ Une ligne par étape, remplie pendant le travail.
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
 > Réponse :
-> - `id VS name`: de mémoire, les deux sont des identifiants. Le premier est destiné à être utilisé que par UN seul élément dans le document HTML alors que le second peut être utilisé par un ou plusieurs éléments HTML. Réutilisé le même `id` dans le même document montrera une erreur
+> - `id VS name`: de mémoire, les deux sont des identifiants. Le premier est destiné à être utilisé que par UN seul élément dans le document HTML alors que Le second sert à nommer un champ de formulaire et peut être partagé par plusieurs éléments. Réutiliser le même `id` dans le même document provoque une erreur
 > - Celle utilisé en PHP est `name` car elle sert de clé pour `$_POST[]` et `$_GET[]`. Dans un formulaire, le browser envoie uniquement les valeurs des fields qui ont l'attribut `name`
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
