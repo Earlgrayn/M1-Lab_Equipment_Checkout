@@ -37,7 +37,7 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
           <div class="navbar-nav">
-            <a class="nav-link" href="index.html">Accueil</a>
+            <a class="nav-link" href="index.php">Accueil</a>
             <a class="nav-link active" aria-current="page" href="liste.php">Équipements</a>
             <a class="nav-link" href="formulaire.php">Nouveau prêt</a>
           </div>
