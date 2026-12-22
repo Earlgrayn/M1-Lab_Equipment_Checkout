@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 9:43 | 1 | Answer the Part 1 question | Role of ERRMODE_EXCEPTION | Recherche google |
 | 10:02 | 2 | Copy liste.html > liste.php; Fill the blanks | None | |
 | 10:16 | 2 | Status colored pills are back | None | |
-| | - | | | |
+| 10:32 | 2 | Message when no equipment | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
