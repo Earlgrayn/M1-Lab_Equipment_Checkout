@@ -44,7 +44,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 11:39 | 3 | Form field validations; Error alert | How to check for a valid email format | PHP - Validate E-mail (https://www.w3schools.com/php/php_form_url_email.asp) |
 | 12:06 | 3 | Preserve field values on error | Preserving the value of the selected equipment | La logique de présélection doit mtn handle two cases: on a first visit (GET) the option is selected by comparing the equipment id with the one in the URL (`(int) $eq['id'] === $id`). After a form submission (POST), the option is selected by comparing its reference avec la valeur envoyée (`$eq['reference'] === $valeurs['equipement']`)|
 | 12:34 | 3 | Save loan; Update status; Redirect to `liste.php` | How to do transactions with PDO | Use of `beginTransaction()` + `commit()` (+ `rollBack()` in catch case) https://www.php.net/manual/en/pdo.begintransaction.php |
-| | - | | | |
+| 12:58 | 3 | Réponse aux tests de Part 3 + question | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
@@ -71,7 +71,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : La page affichée est liste.php donc F5 la recharge simplement. Sans redirection, F5 renverrait le POST mais la vérification de disponibilité afficherait "Cet équipement n'est pas disponible"
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -87,12 +87,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | Le browser bloque l'envoi (certains fields ont `required`) donc aucune requête| Oui |
+| E-mail invalide | Message "L'adresse e-mail n'est pas valide" et les champs saisis sont conservés | Oui |
+| Retour antérieur à la sortie | Message "Le retour prévu ne peut pas être antérieur à la date de sortie" | Oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | Redirection vers `liste.php`, le prêt est inséré et l'équipement passe à "Prêté" | Oui |
+| Actualisation (F5) après enregistrement | La page affichée est `liste.php` donc F5 la recharge simplement. Sans redirection, F5 renverrait le POST mais la vérification de disponibilité afficherait "Cet équipement n'est pas disponible" | Oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Message "Cet équipement n'est pas disponible". Une référence inexistante donne le même résultat | Oui |
 
 ---
 
