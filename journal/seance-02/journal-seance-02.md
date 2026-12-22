@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003082 |
 | **Nom et prénom** | ANDRIAMANANTENA Ryan |
 | **Date** | 22/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | Environ 4h40 en continu |
 | **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `17:07 - "Filling the rest of the journal"` |
 | **Système et version de PHP** | Windows, PHP 8.3 |
 
 ---
@@ -180,59 +180,60 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET pour find(ou read)/search; Post pour create/update/delete; Dans l'application, GET est utilisé pour prendre les valeurs des paramètres dans l'URL (comme l'ID de l'equipement); POST est utilisé dans le formulaire d'emprunt
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Pour éviter les injections SQL. Lorsque la requête est préparée puis accompagnée de `execute`, la structure de la requête reste intacte et le paramètre passé à `execute` est interprété comme du simple texte au lieu d'une suite de la requête
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> Permet d'éviter les failles XSS en remplaçant les caractères spéciaux en des entités HTML comme `&lt;` pour `<` par exemple
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Pour éviter qu'un refresh via F5 renvoie le formulaire une seconde fois et crée un doublon
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Lorsque le fichier est introuvable, le premier affiche un warning alors que le second provoque un fatal error
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> - SQL, validation, la logique métier et le HTML sont mélangés dans le même fichier
+> - Certaines fonctions définies dans une page ne sont pas réutilisables ailleurs (validate(), getEquipementIdFromRef(), getEquipement()) et certaines lignes sont répétées au début de chaque page (require de db.php puis connecter()).
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Injection SQL et Failles XSS
+- **Une notion encore floue** : PDO. Les méthodes courantes (`query()`, `prepare() + execute()`, `fetchAll()`) sont assez claires mais PDO propose beaucoup d'autres méthodes et options we haven't used yet. Hard to say what is available and if one does the job more efficiently than the other
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : -
+- **Part du travail assistée par l'IA** (estimation en %) : 0
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 3** :
+  1. Les requêtes SQL concernant une table en particulier sont éparpillées dans les pages au lieu d'être regroupées au même endroit (chercher un équipement par id ou par référence, lister les équipements)
+  2. Les noms de pages sont écrits en dur à plusieurs endroits (`liste.php`, `detail.php?id=`, `formulaire.php?equipement=`)
+  3. La liste des états est répétée à plusieurs endroits (la contrainte CHECK du SQL et le tableau ETATS). Ajouter un état would require an update in all these places
+- **Question à poser en début de séance 3** : -
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☒ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☒ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] Tag `seance-02` créé et poussé
