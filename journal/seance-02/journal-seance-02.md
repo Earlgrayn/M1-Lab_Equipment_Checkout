@@ -45,8 +45,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12:06 | 3 | Preserve field values on error | Preserving the value of the selected equipment | La logique de présélection doit mtn handle two cases: on a first visit (GET) the option is selected by comparing the equipment id with the one in the URL (`(int) $eq['id'] === $id`). After a form submission (POST), the option is selected by comparing its reference avec la valeur envoyée (`$eq['reference'] === $valeurs['equipement']`)|
 | 12:34 | 3 | Save loan; Update status; Redirect to `liste.php` | How to do transactions with PDO | Use of `beginTransaction()` + `commit()` (+ `rollBack()` in catch case) https://www.php.net/manual/en/pdo.begintransaction.php |
 | 12:58 | 3 | Réponse aux tests de Part 3 + question | None | |
-| | - | | | |
-| | - | | | |
+| 13:13 | 4 | Get ID from `detail.php?id=...`; display ref, label, state, loan history | None | |
+| 13:34 | 4 | "Emprunter" button appear only when status is "Disponible" + change redirection in `formulaire.php` | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
