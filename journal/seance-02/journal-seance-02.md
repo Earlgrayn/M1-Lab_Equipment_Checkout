@@ -54,10 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14:51 | 6 | Fixing the concat issue in searchQuery | None | |
 | 15:20 | 6 | Testing XSS breach | None | |
 | 15:37 | 6 | Réponse à la auestion de Part 6 | None | |
-| | - | | | |
-| | - | | | |
-| | - | | | |
-| | - | | | |
+| 15:46 | 7 | `index.php`: display how many equipments per status | None | |
 
 ### Questions posées par le TP
 
@@ -156,29 +153,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 5. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
-### Échange n° 1
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+aucun usage
 
 ---
 
@@ -194,10 +169,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : D
+- **Démarche suivie** : Réutiliser `header.php`, `footer.php` et `functions.php` dans `inc/`. Exécuter une seule requête de regroupement (`GROUP BY etat` avec `COUNT(*) as total`) puis boucler sur les résultats pour remplir un tableau de paires `key:value` où key est `etat` et value le total. Afficher le compte de chaque état dans des cards
+- **Résultat** : `journal\seance-02\captures\Dashboard-index.png`
+- **Limites constatées** : -
 
 ---
 
