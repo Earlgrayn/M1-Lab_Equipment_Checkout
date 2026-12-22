@@ -7,6 +7,18 @@
   $fetchEquipmentsQuery = "SELECT * FROM equipements ORDER BY reference";
   $equipements = $pdo->query($fetchEquipmentsQuery)->fetchAll();
 
+  $q = $_GET['q'] ?? '';
+  $searchQuery = "
+    SELECT * 
+    FROM equipements 
+    WHERE designation 
+    LIKE ? 
+    ORDER BY reference
+  ";
+  $stmt = $pdo->prepare($searchQuery);
+  $stmt->execute(['%' . $q . '%']);
+  $equipements = $stmt->fetchAll();
+
   $titre = 'Équipements';
   $pageActive = 'liste.php';
   require __DIR__ . '/inc/header.php';
@@ -14,6 +26,10 @@
 
   <main class="container py-4">
     <h2 class="mb-4">Équipements</h2>
+    <form method="get">
+      <input type="text" name="q" value="<?= e($q) ?>">
+      <button type="submit">Rechercher</button>
+    </form>
     <?php if(count($equipements) == 0): ?>
       <p>Aucun équipement</p>
     <?php else: ?>

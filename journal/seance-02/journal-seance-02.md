@@ -50,6 +50,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 13:45 | 5 | Counting dupe lines | None | |
 | 13:57 | 5 | Creating reusable code  blocks in `inc/` to be imported: `header.php`, `footer.php`, `functions.php` + Refactor | None | |
 | 14:24 | 5 | Answering Part 5 question | None | |
+| 14:39 | 6 | Testing the SQL injection; Filling the test questions| None | |
+| 14:51 | 6 | Fixing the concat issue in searchQuery | None | |
+| 15:20 | 6 | Testing XSS breach | None | |
+| 15:37 | 6 | Réponse à la auestion de Part 6 | None | |
+| | - | | | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
@@ -83,6 +88,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
 > Réponse :
+> - Une requête préparée suffit à protéger contre l'injection SQL puisque la valeur saisie est envoyée séparément et n'est jamais interprétée comme du code SQL. Par contre elle ne protège pas l'affichage. Une valeur comme `<script>` est stockée telle quelle dans la base, et c'est l'échappement HTML qui l'empêche d'être exécutée par le browser au moment de l'afficher
+> - Les deux protections ne sont donc pas interchangeables. Elles protègent des interpréteurs différents: le moteur SQL pour l'une et le browser pour l'autre
 
 ---
 
@@ -104,18 +111,46 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ### Expérience A : injection SQL
 
 - **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
+  ```php
+  $searchQuery = "
+    SELECT * 
+    FROM equipements 
+    WHERE designation 
+    LIKE '%" . $q . "%' 
+    ORDER BY reference
+  ";
+  $equipements = $pdo->query($searchQuery)->fetchAll();
+  echo("===> Search: " . $searchQuery);
+  ```
+- **Recherche normale** (valeur saisie et résultat) : `ca` => `SELECT * FROM equipements WHERE designation LIKE '%ca%' ORDER BY reference` => Caméra
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
+  ```sql
+  SELECT * FROM equipements WHERE designation LIKE '%' OR '1'='1%' ORDER BY reference 
+  ```
+  Tous les équipements s'affichent; Ceci parce que l'input `' OR '1'='1` ferme prématurément le query avec ' puis rajoute une seconde condition `OR '1'='1%'`. La première condition `LIKE '%'` match toutes les lignes de la table en base
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+  ```php
+  $searchQuery = "
+    SELECT * 
+    FROM equipements 
+    WHERE designation 
+    LIKE ? 
+    ORDER BY reference
+  ";
+  $stmt = $pdo->prepare($searchQuery);
+  $stmt->execute(['%' . $q . '%']);
+  $equipements = $stmt->fetchAll();
+  ```
+  Ceci fonctionne car la requête préparée envoie la valeur séparément du code SQL. `' OR '1'='1` est donc cherché comme simple texte dans les désignations (non interprété comme du SQL)
+- **Résultat après correction** : `' OR '1'='1` => `SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference` => Aucun équipement
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?> ·`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : Un message d'alerte pop-up à chaque fois qu'on essaie d'entrer dans la page de l'équipement emprunté. La valeur enregistrée n'apparait pas dans l'historique
+- **Explication** : la valeur est stockée comme telle mais comme elle est affichée sans échappement, à chaque chargement de la page, le browser interprète `<script>alert('XSS')</script>` comme du HTML valide et exécute le JS
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?> ·` =>  `<script>alert('XSS')</script>`: e() appelle htmlspecialchars avec ENT_QUOTES qui convertit <, >, &, " et ' en entités HTML (`&lt;, &gt;, ...`), donc le texte s'affiche tel quel sans être interprété comme du HTML/JS
 
 ---
 
