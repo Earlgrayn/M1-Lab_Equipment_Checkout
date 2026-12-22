@@ -32,18 +32,27 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 8:29 | 1 | Pasted the provided code in the TP-seance-02.md  | None | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
-| | 7 | | | |
+| 8:32 | 1 | Filling blanks in `schema.sql`, `db.php`, `init.php` | `db.php` connecter(); `init.php` blanks | Looked at https://www.php.net/manual/en/ref.pdo-sqlite.connection.php + un ancien fichier d'un TP en S3 avec Flight pour trouver quoi mettre dans les `setAttribute`; guessing what goes in the blanks à partir de la description des method/function proposés par l'extension php de l'IDE |
+| 9:30 | 1 | Premier `php init.php` (`Base créée : 4 équipements`);  ajouter `pret.sqlite` dans .`gitignore`; second `php init.php` | None | |
+| 9:43 | 1 | Answer the Part 1 question | Role of ERRMODE_EXCEPTION | Recherche google |
+| | - | | | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
 
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
 > Réponse :
+> - `init.php`: aucune différence, ceci parceque dans init on execute `schema.sql` pour créer le .sqlite et dans `schema.sql`, les premières lignes `drop` les tables qui existaient déjà donc no error
+> - `ERRORMODE:EXCEPTION`: lorsque renvoit une erreur, cette ligne fait que PDO puisse `throw` l'erreur. Sans elle PDO fails silently
+> - `fichier sqlite`: elle ne doit pas être versionné car c'est la database...
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
