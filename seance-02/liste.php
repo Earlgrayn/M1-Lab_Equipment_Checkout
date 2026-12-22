@@ -47,7 +47,7 @@
               <tr>
                 <td><?= e($eq['reference']) ?></td>
                 <td><?= e($eq['designation']) ?></td>
-                <td><span class="badge rounded-pill <?=whichColor(strtolower($status))?>"><?= $status ?></span></td>
+                <td><span class="badge rounded-pill <?=whichColor($status)?>"><?= $status ?></span></td>
                 <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
               </tr>
             <?php endforeach; ?>
