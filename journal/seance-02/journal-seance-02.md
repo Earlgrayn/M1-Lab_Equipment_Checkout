@@ -53,6 +53,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14:39 | 6 | Testing the SQL injection; Filling the test questions| None | |
 | 14:51 | 6 | Fixing the concat issue in searchQuery | None | |
 | 15:20 | 6 | Testing XSS breach | None | |
+| 15:37 | 6 | Réponse à la auestion de Part 6 | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
@@ -87,6 +88,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
 > Réponse :
+> - Une requête préparée suffit à protéger contre l'injection SQL puisque la valeur saisie est envoyée séparément et n'est jamais interprétée comme du code SQL. Par contre elle ne protège pas l'affichage. Une valeur comme `<script>` est stockée telle quelle dans la base, et c'est l'échappement HTML qui l'empêche d'être exécutée par le browser au moment de l'afficher
+> - Les deux protections ne sont donc pas interchangeables. Elles protègent des interpréteurs différents: le moteur SQL pour l'une et le browser pour l'autre
 
 ---
 
