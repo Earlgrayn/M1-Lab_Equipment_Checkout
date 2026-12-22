@@ -41,8 +41,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10:40 | 2 | Answer to Part 2 question | None | |
 | 10:56 | 3 | Edit `<a>` to use `.php`; Loan form's `select/option` use data from DB, prefiltered by the query | None | |
 | 11:12 | 3 | Preselect equipment if provided in the URL | how to preselect | Using the attribute `selected` https://www.w3schools.com/tags/tag_option.asp |
-| | - | | | |
-| | - | | | |
+| 11:39 | 3 | Form field validations; Error alert | How to check for a valid email format | PHP - Validate E-mail sur https://www.w3schools.com/php/php_form_url_email.asp |
 | | - | | | |
 
 ### Questions posées par le TP

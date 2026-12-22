@@ -12,6 +12,60 @@
   $equipements = $pdo->query($fetchEquipmentQuery)->fetchAll();
 
   $id = (int) ($_GET['equipement'] ?? 0);
+
+  //?=== Form validation
+  $erreurs = [];
+  $valeurs = [
+    'emprunteur' => '', 
+    'email' => '', 
+    'equipement' => '',
+    'date_sortie' => '', 
+    'date_retour' => '', 
+    'remarques' => ''
+  ];
+  
+  function validate(PDO $pdo, array $data): array {
+    $erreurs = [];
+
+    if (trim($data['emprunteur']) === '') {
+      $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
+    }
+
+    if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+      $erreurs[] = "L'adresse e-mail n'est pas valide.";
+    }
+
+    $sortie = DateTime::createFromFormat('Y-m-d', $data['date_sortie']);
+    $retour = DateTime::createFromFormat('Y-m-d', $data['date_retour']);
+    if (!$sortie) $erreurs[] = "La date de sortie est obligatoire.";
+    if (!$retour) $erreurs[] = "La date de retour prévue est obligatoire.";
+
+    if (($sortie && $retour) && ($retour < $sortie)) {
+      $erreurs[] = "Le retour prévu ne peut pas être antérieur à la date de sortie.";
+    }
+
+    $query = "
+      SELECT 1 
+      FROM equipements 
+      WHERE reference = ? 
+      AND etat = 'Disponible'
+    ";
+    $stmt = $pdo->prepare($query);
+    $stmt->execute([$data['equipement']]);
+    if (!$stmt->fetch()) {
+      $erreurs[] = "Cet équipement n'est pas disponible.";
+    }
+
+    return $erreurs;
+  }
+
+
+  if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    foreach (array_keys($valeurs) as $champ) {
+      $valeurs[$champ] = $_POST[$champ] ?? '';
+    }
+    $erreurs = validate($pdo, $valeurs);
+  }
 ?>
 
 <!DOCTYPE html>
@@ -44,6 +98,17 @@
 
   <main class="container py-4">
     <h2 class="mb-4">Nouveau prêt</h2>
+
+    <?php if ($erreurs): ?>
+      <div class="alert alert-danger">
+        <ul class="mb-0">
+          <?php foreach ($erreurs as $erreur): ?>
+            <li><?= e($erreur) ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+    <?php endif; ?>
+
     <form action="#" method="post">
       <div class="mb-3">
         <label class="form-label" for="emprunteur">Nom de l'emprunteur</label>
