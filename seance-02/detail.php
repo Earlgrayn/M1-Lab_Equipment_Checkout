@@ -1,3 +1,52 @@
+<?php
+  require __DIR__ . '/inc/db.php';
+
+  $pdo = connecter();
+
+  function whichColor($statusStringLowerCase) {
+    switch ($statusStringLowerCase) {
+      case 'disponible':
+        return "text-bg-success";
+      case 'prêté':
+        return "text-bg-warning";
+      case 'en panne':
+        return "text-bg-danger";
+      default:
+        return "text-bg-success";
+    }
+  }
+
+  function getEquipement(PDO $pdo, int $id) {
+    $stmt = $pdo->prepare("SELECT * FROM equipements WHERE id = ?");
+    $stmt->execute([$id]);
+    $equipement = $stmt->fetch();
+
+    return $equipement === false ? null : $equipement;
+  }
+  
+  $id = (int) ($_GET['id'] ?? 0);
+  $equipement = getEquipement($pdo, $id);
+
+  if ($equipement === null) {
+    http_response_code(404);
+  }
+
+  function getLoanHistory(PDO $pdo, int $equipmentId): array {
+    $query = "
+      SELECT *
+      FROM prets
+      WHERE equipement_id = ?
+      ORDER BY date_sortie DESC
+    ";
+    $stmt = $pdo->prepare($query);
+    $stmt->execute([$equipmentId]);
+
+    return $stmt->fetchAll();
+  }
+  $prets = $equipement !== null ? getLoanHistory($pdo, $equipement['id']) : [];
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -27,22 +76,33 @@
   </header>
 
   <main class="container py-4">
-    <div class="card mb-4">
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-          <h2 class="mb-0">VP-001 · Vidéoprojecteur</h2>
-          <span class="badge rounded-pill text-bg-success">Disponible</span>
+    <?php if ($equipement === null): ?>
+      <div class="alert alert-danger">Équipement introuvable.</div>
+    <?php else: $status = e($equipement['etat']); ?>
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h2 class="mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h2>
+            <span class="badge rounded-pill <?=whichColor(strtolower($status))?>"><?= $status ?></span>
+          </div>
+          <a class="btn btn-primary" href="formulaire.html">Emprunter</a>
         </div>
-        <p class="mb-3">Salle B12 · acheté en 2023</p>
-        <a class="btn btn-primary" href="formulaire.html">Emprunter</a>
       </div>
-    </div>
 
-    <h2 class="mb-4">Historique des prêts</h2>
-    <ul class="list-group">
-      <li class="list-group-item">Rakoto · 12/11 → 14/11</li>
-      <li class="list-group-item">Rasoa · 03/11 → 05/11</li>
-    </ul>
+      <h2 class="mb-4">Historique des prêts</h2>
+      <ul class="list-group">
+        <?php foreach ($prets as $pret): ?>
+          <li class="list-group-item">
+            <?= e($pret['emprunteur']) ?> ·
+            <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
+
+            <?php if ($pret['date_retour_effective'] !== null): ?>
+              (rendu le <?= e($pret['date_retour_effective']) ?>)
+            <?php endif; ?>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
   </main>
 
   <footer class="mt-auto">

@@ -46,7 +46,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12:34 | 3 | Save loan; Update status; Redirect to `liste.php` | How to do transactions with PDO | Use of `beginTransaction()` + `commit()` (+ `rollBack()` in catch case) https://www.php.net/manual/en/pdo.begintransaction.php |
 | 12:58 | 3 | Réponse aux tests de Part 3 + question | None | |
 | | - | | | |
-| | - | | | |
+| 13:13 | 4 | Get ID from `detail.php?id=...`; display ref, label, state, loan history | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
