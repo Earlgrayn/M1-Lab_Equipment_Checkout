@@ -51,7 +51,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 13:57 | 5 | Creating reusable code  blocks in `inc/` to be imported: `header.php`, `footer.php`, `functions.php` + Refactor | None | |
 | 14:24 | 5 | Answering Part 5 question | None | |
 | 14:39 | 6 | Testing the SQL injection; Filling the test questions| None | |
-| | - | | | |
+| 14:51 | 6 | Fixing the concat issue in searchQuery | None | |
 | | - | | | |
 
 ### Questions posées par le TP
@@ -104,12 +104,16 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ### Expérience A : injection SQL
 
 - **Requête avec concaténation** (copiez la ligne de code) :
-  ```sql
+  ```php
+  $searchQuery = "
     SELECT * 
     FROM equipements 
     WHERE designation 
     LIKE '%" . $q . "%' 
     ORDER BY reference
+  ";
+  $equipements = $pdo->query($searchQuery)->fetchAll();
+  echo("===> Search: " . $searchQuery);
   ```
 - **Recherche normale** (valeur saisie et résultat) : `ca` => `SELECT * FROM equipements WHERE designation LIKE '%ca%' ORDER BY reference` => Caméra
 - **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
@@ -118,7 +122,20 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
   ```
   Tous les équipements s'affichent; Ceci parce que l'input `' OR '1'='1` ferme prématurément le query avec ' puis rajoute une seconde condition `OR '1'='1%'`. La première condition `LIKE '%'` match toutes les lignes de la table en base
 - **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+  ```php
+  $searchQuery = "
+    SELECT * 
+    FROM equipements 
+    WHERE designation 
+    LIKE ? 
+    ORDER BY reference
+  ";
+  $stmt = $pdo->prepare($searchQuery);
+  $stmt->execute(['%' . $q . '%']);
+  $equipements = $stmt->fetchAll();
+  ```
+  Ceci fonctionne car la requête préparée envoie la valeur séparément du code SQL. `' OR '1'='1` est donc cherché comme simple texte dans les désignations (non interprété comme du SQL)
+- **Résultat après correction** : `' OR '1'='1` => `SELECT * FROM equipements WHERE designation LIKE ? ORDER BY reference` => Aucun équipement
 
 ### Expérience B : faille XSS
 

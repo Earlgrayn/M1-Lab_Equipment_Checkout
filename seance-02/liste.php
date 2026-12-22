@@ -12,11 +12,12 @@
     SELECT * 
     FROM equipements 
     WHERE designation 
-    LIKE '%" . $q . "%' 
+    LIKE ? 
     ORDER BY reference
   ";
-  $equipements = $pdo->query($searchQuery)->fetchAll();
-  echo("===> Search: " . $searchQuery);
+  $stmt = $pdo->prepare($searchQuery);
+  $stmt->execute(['%' . $q . '%']);
+  $equipements = $stmt->fetchAll();
 
   $titre = 'Équipements';
   $pageActive = 'liste.php';
