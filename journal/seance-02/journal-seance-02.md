@@ -52,6 +52,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14:24 | 5 | Answering Part 5 question | None | |
 | 14:39 | 6 | Testing the SQL injection; Filling the test questions| None | |
 | 14:51 | 6 | Fixing the concat issue in searchQuery | None | |
+| 15:20 | 6 | Testing XSS breach | None | |
+| | - | | | |
+| | - | | | |
+| | - | | | |
 | | - | | | |
 
 ### Questions posées par le TP
@@ -139,11 +143,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : `<?= $pret['emprunteur'] ?> ·`
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : Un message d'alerte pop-up à chaque fois qu'on essaie d'entrer dans la page de l'équipement emprunté. La valeur enregistrée n'apparait pas dans l'historique
+- **Explication** : la valeur est stockée comme telle mais comme elle est affichée sans échappement, à chaque chargement de la page, le browser interprète `<script>alert('XSS')</script>` comme du HTML valide et exécute le JS
+- **Correction appliquée et résultat** : `<?= e($pret['emprunteur']) ?> ·` =>  `<script>alert('XSS')</script>`: e() appelle htmlspecialchars avec ENT_QUOTES qui convertit <, >, &, " et ' en entités HTML (`&lt;, &gt;, ...`), donc le texte s'affiche tel quel sans être interprété comme du HTML/JS
 
 ---
 
