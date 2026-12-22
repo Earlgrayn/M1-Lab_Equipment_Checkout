@@ -47,9 +47,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12:58 | 3 | Réponse aux tests de Part 3 + question | None | |
 | 13:13 | 4 | Get ID from `detail.php?id=...`; display ref, label, state, loan history | None | |
 | 13:34 | 4 | "Emprunter" button appear only when status is "Disponible" + change redirection in `formulaire.php` | None | |
-| | - | | | |
-| | - | | | |
-| | - | | | |
+| 13:45 | 5 | Counting dupe lines | None | |
+| 13:57 | 5 | Creating reusable code  blocks in `inc/` to be imported: `header.php`, `footer.php`, `functions.php` + Refactor | None | |
+|  | - | | | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
