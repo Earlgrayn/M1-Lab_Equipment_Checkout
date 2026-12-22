@@ -10,6 +10,8 @@
     ORDER BY reference
   ";
   $equipements = $pdo->query($fetchEquipmentQuery)->fetchAll();
+
+  $id = (int) ($_GET['equipement'] ?? 0);
 ?>
 
 <!DOCTYPE html>
@@ -57,7 +59,9 @@
         <label class="form-label" for="equipement">Équipement</label>
         <select class="form-select" id="equipement" name="equipement">
           <?php foreach ($equipements as $eq): ?>
-            <option value=<?= e($eq['reference']) ?>><?= e($eq['designation']) ?></option>
+            <option value="<?= e($eq['reference']) ?>" <?= (int) $eq['id'] === $id ? 'selected':'' ?>>
+              <?= e($eq['designation']) ?>
+            </option>
           <?php endforeach; ?>
         </select>
       </div>

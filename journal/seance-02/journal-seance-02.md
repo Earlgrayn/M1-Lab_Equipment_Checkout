@@ -39,8 +39,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10:16 | 2 | Status colored pills are back | None | |
 | 10:32 | 2 | Message when no equipment | None | |
 | 10:40 | 2 | Answer to Part 2 question | None | |
-| | - | | | |
 | 10:56 | 3 | Edit `<a>` to use `.php`; Loan form's `select/option` use data from DB, prefiltered by the query | None | |
+| 11:12 | 3 | Preselect equipment if provided in the URL | how to preselect | Using the attribute `selected` https://www.w3schools.com/tags/tag_option.asp |
 | | - | | | |
 | | - | | | |
 | | - | | | |
@@ -141,7 +141,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Warning : Undefined array key "equipement" in M1-Lab_Equipment_Checkout\seance-02\formulaire.php on line 14 | No fallback value if the no parameter `Equipement` in the URL | Added a fallback value (0) | Add a fallback/default value when smth might not be always provided |
 
 ---
 
