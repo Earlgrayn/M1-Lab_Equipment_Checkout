@@ -26,9 +26,11 @@
 
   <main class="container py-4">
     <h2 class="mb-4">Équipements</h2>
-    <form method="get">
-      <input type="text" name="q" value="<?= e($q) ?>">
-      <button type="submit">Rechercher</button>
+    <form method="get" class="mb-4">
+      <div class="input-group">
+        <input class="form-control" type="text" name="q" value="<?= e($q) ?>">
+        <button class="btn btn-primary" type="submit">Rechercher</button>
+      </div>
     </form>
     <?php if(count($equipements) == 0): ?>
       <p>Aucun équipement</p>
@@ -47,7 +49,7 @@
               <tr>
                 <td><?= e($eq['reference']) ?></td>
                 <td><?= e($eq['designation']) ?></td>
-                <td><span class="badge rounded-pill <?=whichColor(strtolower($status))?>"><?= $status ?></span></td>
+                <td><span class="badge rounded-pill <?=whichColor($status)?>"><?= $status ?></span></td>
                 <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
               </tr>
             <?php endforeach; ?>

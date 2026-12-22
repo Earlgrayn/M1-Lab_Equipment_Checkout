@@ -46,7 +46,7 @@
         <div class="card-body">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h2 class="mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h2>
-            <span class="badge rounded-pill <?=whichColor(strtolower($status))?>"><?= $status ?></span>
+            <span class="badge rounded-pill <?=whichColor($status)?>"><?= $status ?></span>
           </div>
 
           <?php if ($equipement['etat'] === 'Disponible'): ?>
