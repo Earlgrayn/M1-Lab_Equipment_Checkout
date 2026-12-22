@@ -1,3 +1,17 @@
+<?php
+  require __DIR__ . '/inc/db.php';
+
+  $pdo = connecter();
+
+  $fetchEquipmentQuery = "
+    SELECT * 
+    FROM equipements
+    WHERE etat = 'Disponible'
+    ORDER BY reference
+  ";
+  $equipements = $pdo->query($fetchEquipmentQuery)->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -39,6 +53,14 @@
         <input class="form-control" type="email" id="email" name="email" required>
       </div>
 
+      <div class="mb-3">
+        <label class="form-label" for="equipement">Équipement</label>
+        <select class="form-select" id="equipement" name="equipement">
+          <?php foreach ($equipements as $eq): ?>
+            <option value=<?= e($eq['reference']) ?>><?= e($eq['designation']) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
 
       <div class="row g-3 mb-3">
         <div class="col-md-6">

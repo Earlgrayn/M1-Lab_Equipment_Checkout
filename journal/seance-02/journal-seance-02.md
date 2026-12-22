@@ -40,7 +40,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 10:32 | 2 | Message when no equipment | None | |
 | 10:40 | 2 | Answer to Part 2 question | None | |
 | | - | | | |
-| | - | | | |
+| 10:56 | 3 | Edit `<a>` to use `.php`; Loan form's `select/option` use data from DB, prefiltered by the query | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
