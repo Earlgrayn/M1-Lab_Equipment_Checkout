@@ -6,7 +6,7 @@ if (!is_dir(dirname(DB_FILE))) {
 }
 
 $pdo = connecter();
-$pdo->___(file_get_contents(__DIR__ . '/schema.sql'));
+$pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
 
-$nb = $pdo->query('SELECT COUNT(*) FROM equipements')->___();
+$nb = $pdo->query('SELECT COUNT(*) FROM equipements')->fetchColumn();
 echo "Base créée : $nb équipements\n";
