@@ -35,10 +35,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 8:32 | 1 | Filling blanks in `schema.sql`, `db.php`, `init.php` | `db.php` connecter(); `init.php` blanks | Looked at https://www.php.net/manual/en/ref.pdo-sqlite.connection.php + un ancien fichier d'un TP en S3 avec Flight pour trouver quoi mettre dans les `setAttribute`; guessing what goes in the blanks à partir de la description des method/function proposés par l'extension php de l'IDE |
 | 9:30 | 1 | Premier `php init.php` (`Base créée : 4 équipements`);  ajouter `pret.sqlite` dans .`gitignore`; second `php init.php` | None | |
 | 9:43 | 1 | Answer the Part 1 question | Role of ERRMODE_EXCEPTION | Recherche google |
-| | - | | | |
-| | - | | | |
-| | - | | | |
-| | - | | | |
+| 10:02 | 2 | Copy liste.html > liste.php; Fill the blanks | None | |
+| 10:16 | 2 | Status colored pills are back | None | |
+| 10:32 | 2 | Message when no equipment | None | |
+| 10:40 | 2 | Answer to Part 2 question | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
@@ -57,6 +57,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
 > Réponse :
+> - `<?= ... ?> ` est juste une abréviation de `<?php echo ... ?>`, ces deux syntaxes font la même chose
+> - `(int)`: on effectue une conversion (type casting) pour garantir que seul un entier est affiché dans l'URL, une mesure de protection contre l'injection XSS. Si la valeur restait un `string`, elle pourrait contenir du code (par exemple `"><script>...`) et être interprétée par le navigateur
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
