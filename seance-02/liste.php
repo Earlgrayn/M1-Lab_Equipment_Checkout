@@ -25,14 +25,13 @@
 
   <main class="container py-4">
     <h2 class="mb-4">Équipements</h2>
+    <form method="get">
+      <input type="text" name="q" value="<?= e($q) ?>">
+      <button type="submit">Rechercher</button>
+    </form>
     <?php if(count($equipements) == 0): ?>
       <p>Aucun équipement</p>
     <?php else: ?>
-      <form method="get">
-        <input type="text" name="q" value="<?= e($q) ?>">
-        <button type="submit">Rechercher</button>
-      </form>
-
       <div class="border rounded-3 overflow-auto">
         <table class="table table-striped table-hover mb-0">
           <thead>
