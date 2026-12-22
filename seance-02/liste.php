@@ -3,6 +3,19 @@
 
   $pdo = connecter();
   $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+  function whichColor($statusStringLowerCase) {
+    switch ($statusStringLowerCase) {
+      case 'disponible':
+        return "text-bg-success";
+      case 'prêté':
+        return "text-bg-warning";
+      case 'en panne':
+        return "text-bg-danger";
+      default:
+        return "text-bg-success";
+    }
+  }
 ?>
 
 <!DOCTYPE html>
@@ -43,11 +56,13 @@
           </tr>
         </thead>
         <tbody>
-          <?php foreach ($equipements as $eq): ?>
+          <?php foreach ($equipements as $eq): 
+            $status = e($eq['etat']);
+          ?>
             <tr>
               <td><?= e($eq['reference']) ?></td>
               <td><?= e($eq['designation']) ?></td>
-              <td><?= e($eq['etat']) ?></td>
+              <td><span class="badge rounded-pill <?=whichColor(strtolower($status))?>"><?= $status ?></span></td>
               <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a></td>
             </tr>
           <?php endforeach; ?>
