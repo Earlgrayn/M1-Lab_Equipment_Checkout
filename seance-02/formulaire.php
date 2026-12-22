@@ -59,12 +59,53 @@
     return $erreurs;
   }
 
+  function getEquipementIdFromRef(PDO $pdo, string $reference): ?int {
+    $stmt = $pdo->prepare("SELECT id FROM equipements WHERE reference = ?");
+    $stmt->execute([$reference]);
+    $id = $stmt->fetchColumn();
+
+    return $id === false ? null : (int) $id;
+  }
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach (array_keys($valeurs) as $champ) {
       $valeurs[$champ] = $_POST[$champ] ?? '';
     }
     $erreurs = validate($pdo, $valeurs);
+
+    if (!$erreurs) {
+      try {
+        $pdo->beginTransaction();
+
+        $equipementId = getEquipementIdFromRef($pdo, $valeurs['equipement']);
+
+        $insertLoanQuery = "
+          INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques)
+          VALUES (?, ?, ?, ?, ?, ?)
+        ";
+        $stmt = $pdo->prepare($insertLoanQuery);
+        $stmt->execute([
+          $equipementId,
+          trim($valeurs['emprunteur']),
+          $valeurs['email'],
+          $valeurs['date_sortie'],
+          $valeurs['date_retour'],
+          trim($valeurs['remarques']) !== '' ? $valeurs['remarques'] : null,
+        ]);
+
+        $updateStatusQuery = "UPDATE equipements SET etat = 'Prêté' WHERE id = ?";
+        $stmt = $pdo->prepare($updateStatusQuery);
+        $stmt->execute([$equipementId]);
+
+        $pdo->commit();
+
+        header('Location: liste.php');
+        exit;
+      } catch (PDOException $ex) {
+        $pdo->rollBack();
+        $erreurs[] = "Erreur lors de l'enregistrement du prêt.";
+      }
+    }
   }
 ?>
 
