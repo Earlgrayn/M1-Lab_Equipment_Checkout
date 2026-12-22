@@ -98,8 +98,7 @@
         $stmt->execute([$equipementId]);
 
         $pdo->commit();
-
-        header('Location: liste.php');
+        header('Location: detail.php?id='.$equipementId);
         exit;
       } catch (PDOException $ex) {
         $pdo->rollBack();

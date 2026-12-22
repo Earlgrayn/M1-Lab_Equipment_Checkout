@@ -85,7 +85,10 @@
             <h2 class="mb-0"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?></h2>
             <span class="badge rounded-pill <?=whichColor(strtolower($status))?>"><?= $status ?></span>
           </div>
-          <a class="btn btn-primary" href="formulaire.html">Emprunter</a>
+
+          <?php if ($equipement['etat'] === 'Disponible'): ?>
+            <a class="btn btn-primary" href="formulaire.php?equipement=<?= (int) $equipement['id'] ?>">Emprunter</a>
+          <?php endif; ?>
         </div>
       </div>
 
