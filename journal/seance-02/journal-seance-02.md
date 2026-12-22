@@ -47,9 +47,9 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 12:58 | 3 | Réponse aux tests de Part 3 + question | None | |
 | 13:13 | 4 | Get ID from `detail.php?id=...`; display ref, label, state, loan history | None | |
 | 13:34 | 4 | "Emprunter" button appear only when status is "Disponible" + change redirection in `formulaire.php` | None | |
-| | - | | | |
-| | - | | | |
-| | - | | | |
+| 13:45 | 5 | Counting dupe lines | None | |
+| 13:57 | 5 | Creating reusable code  blocks in `inc/` to be imported: `header.php`, `footer.php`, `functions.php` + Refactor | None | |
+| 14:24 | 5 | Answering Part 5 question | None | |
 | | - | | | |
 | | - | | | |
 | | - | | | |
@@ -75,7 +75,10 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse : 
+> - 27 de `<!DOCTYPE html>` à `</header>`, 7 en `<footer>` à `</html>` donc environ 34 par page: 34*3 = 102 lignes total. Avec ma fonction `whichColor()` on rajoute 12*2 d'où 126 lignes.
+> - `include VS require`: les deux permettent d'insérer le code d'un autre fichier sans avoir à le réécrire dans chaque page. La différence vient de ce qui se passe quand le fichier est missing/not found. `include` affiche un warning et le reste du script php fonctionne. `require` provoque un fatal error et arrête le script
+> - le header dépend de variables qu'il ne définit pas (`$titre` et `$pageActive`, définies dans chaque page). Si l'une est mal orthographiée ou absente, soit PHP affiche un avertissement « undefined variable », soit (avec ??) une valeur par défaut est utilisée en silence, ce qui cache l'erreur. Ces variables doivent aussi être définies avant l'inclusion. Enfin, tout partage le même scope, càd un fichier inclus peut écraser sans prévenir une variable de la page qui l'inclut.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
