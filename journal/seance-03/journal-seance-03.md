@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003082 |
 | **Nom et prénom** | ANDRIAMANANTENA Ryan |
 | **Date** | 23/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | Environ 3h40 |
 | **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `12:38 - S3: Filling the rest of the journal` |
 | **Système et version de PHP** | Windows, PHP 8.3 |
 
 ---
@@ -109,18 +109,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : building vue() then test si le contenu rendered within layout.php
 - **Apprentissage (une phrase, avec vos mots)** : Dans `vue()`, on appelle `ob_start()` puis `require` du template et `ob_get_clean()` récupère ce contenu dans `$contenu` qui sera displayed à l'intérieur de `<main>` de `layout.php`
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 6. Erreurs et corrections
@@ -146,60 +134,61 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Toutes les requests passent par ce point (`index.php`), évitant ainsi d'exposer les autres fichiers (BDD, passwords, pages) et les protège d'un accès ou manipulation directe. Ce qu'il résout: avant, toutes les pages étaient directement accessibles en tapant leur adresse
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> `php -S localhost:8000 -t public` avec `-t` qui dit que public est le dossier racine
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> IL contient à la fois le chemin/path + les paramètres additionel (`?smth=value`). On isole le chemin grâce à `parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)`
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> 404 quand la ressource est introuvable. 405 quand la resource existe mais la méthode HTTP utilisée pour y accéder est incorrecte (utiliser une méthode POST sur une resource uniquement accessible via GET, etc)
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> le premier marque le début du tampon/output buffering en mémoire. Le second récupère le contenu de ce tampon puis free/clean le tampon
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> - toutes les fonctions sont réunies dans un seul fichier, mixant à la fois les méthodes pour Equipement et pour Prêt (chaque entité pourrait avoir leur propre fichier de "service")
+> - ceci mis à part, la logique est mélangé avec des accès directs à la base (requêtes SQL)
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : `ob_start` et `ob_get_clean`
+- **Une notion encore floue** : regex, dûr à faire de mémoire sans référence
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `router.php:7` (`preg_match`) - I get that it does some sort of matching/comparison using the regex pattern (`$motif`) et le `$chemin` mais comment exactement internally is something I cannot explain
+- **Part du travail assistée par l'IA** (estimation en %) : 5%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 4** :
+  1. Les actions sont des fonctions globales rangées dans un seul fichier (`actions.php`) qui mélange Equipement et Prêt
+  2. Le SQL est écrit directement dans les actions au milieu de la logique ce qui rend les requêtes difficiles à retrouver et à réutiliser
+  3. La disponibilité d'un équipement est vérifiée dans `validate()` avant la transaction et l'`UPDATE` ne la refait pas donc deux envois presque simultanés pour le même équipement pourraient passer la validation et créer deux prêts
+- **Question à poser en début de séance 4** : -
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☐ | ☒ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☒ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☒ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
-- [ ] Tag `seance-03` créé et poussé
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
+- [x] Tag `seance-03` créé et poussé
