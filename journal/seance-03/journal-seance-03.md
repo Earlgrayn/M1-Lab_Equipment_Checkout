@@ -38,7 +38,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 |---|---|---|---|---|
 | 8: 43 | 1 | Observe request behavior (URI/Chemin/Request); Fill the blanks in `helpers.php` chemin_courant(); PDO connection opens only once no matter how many times `connecter()` is called (`src/db.php`) | None | |
 | 9:12 | 2 | Complete `routes.php`; Fill router.php; Update content of `index.php`: use `helper.php`'s repartir() and passes the routes from `routes.php`; Fill journal | Regex expression | Read through https://cs.lmu.edu/~ray/notes/regex/ pour une compréhension "basique" de comment écrire les regex; |
-| | 3 | | | |
+| 9:36 | 3 | Refactor: moving `css/styles.css` into `public`, moving logic blocks into its own file (`actions.php`), views + dataToDisplay are now built within `actions.php` methods; Added more helper func notamment `url()` et `vue()` (`classe_etat()` is just my seance-02 `whichColor()`); Added btn `Enregistrer le retour` | Comment le flow est glued together + how `ob_start()` work | Tracer le flow sur papier then request a simple explanation on how to prepare templates using `ob_start()` |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -61,6 +61,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
 > Réponse :
+> - Un seul fichier PHP est accessible directement depuis le browser: `public/index.php` (le dossier `public/` ne contient que ce fichier et le CSS)
+> - Chaque ancienne page contenait le `require` des fichiers de `inc/` suivi de `connecter()`, la définition de `$titre` et `$pageActive` avant d'inclure `header.php` et `footer.php` et des redirections ((`http_response_code(404)` et `header('Location: ...')`)). All that now written once dans `public/index.php` (load files avec `require`), `layout.php` (header, nav avec le lien actif déterminé par le chemin courant et footer), `erreur()` et `rediriger()`
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -99,13 +101,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 3 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 15min de recherche sur google
+- **Prompt envoyé** : "What exactly does `ob_start` do and how does it work? What about `ob_get_clean`?"
+- **Réponse retenue (résumé)** : `ob_start()` démarre un output buffering: anything PHP prints afterwards (le HTML d'un template, un `echo`) goes into that buffer au lieu d'être envoyé au browser. Avec `ob_get_clean()` on récupère le contenu du buffer
+- **Réponse rejetée ou modifiée, avec la raison** : -
+- **Vérification effectuée (documentation, test, relecture du code)** : building vue() then test si le contenu rendered within layout.php
+- **Apprentissage (une phrase, avec vos mots)** : Dans `vue()`, on appelle `ob_start()` puis `require` du template et `ob_get_clean()` récupère ce contenu dans `$contenu` qui sera displayed à l'intérieur de `<main>` de `layout.php`
 
 ### Échange n° 2
 
