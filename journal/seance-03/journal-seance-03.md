@@ -39,7 +39,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 8: 43 | 1 | Observe request behavior (URI/Chemin/Request); Fill the blanks in `helpers.php` chemin_courant(); PDO connection opens only once no matter how many times `connecter()` is called (`src/db.php`) | None | |
 | 9:12 | 2 | Complete `routes.php`; Fill router.php; Update content of `index.php`: use `helper.php`'s repartir() and passes the routes from `routes.php`; Fill journal | Regex expression | Read through https://cs.lmu.edu/~ray/notes/regex/ pour une compréhension "basique" de comment écrire les regex; |
 | 9:36 | 3 | Refactor: moving `css/styles.css` into `public`, moving logic blocks into its own file (`actions.php`), views + dataToDisplay are now built within `actions.php` methods; Added more helper func notamment `url()` et `vue()` (`classe_etat()` is just my seance-02 `whichColor()`); Added btn `Enregistrer le retour` | Comment le flow est glued together + how `ob_start()` work | Tracer le flow sur papier then request a simple explanation on how to prepare templates using `ob_start()` |
-| | 4 | | | |
+| 11:03 | 4 | Answer to the test questions  | None | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -74,15 +74,15 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| `GET /` | 200: le dashboard avec le count par état s'affiche | Oui |
+| `GET /equipements/` | 200: la liste s'affiche car le slash final est retiré par `rtrim` donc c'est la même route que `/equipements` | Oui |
+| `GET /equipements/3?q=x` | 200: la fiche de l'équipement 3 s'affiche et `?q=x` est ignoré car le routeur ne compare que le chemin | Oui |
+| `GET /equipements/999` | 404: "Équipement introuvable." | Oui |
+| `GET /equipements/abc` | 404: "Page introuvable." car `abc` ne correspond pas à `(\d+)` | Oui |
+| `POST /equipements` | 405: "Méthode non autorisée pour cette adresse." | Oui |
+| `GET /prets/3/retour` | 405: "Méthode non autorisée pour cette adresse." | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 409: "Ce prêt a déjà été rendu." et rien n'est modifié une seconde fois | Oui |
+| `GET /index.php` | 404: le fichier est bien exécuté par le serveur mais `/index.php` n'est dans aucune route | Oui |
 
 ---
 
