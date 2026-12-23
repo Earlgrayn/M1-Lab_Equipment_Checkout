@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 8: 43 | 1 | Observe request behavior (URI/Chemin/Request); Fill the blanks in `helpers.php` chemin_courant(); PDO connection opens only once no matter how many times `connecter()` is called (`src/db.php`) | None | |
-| | 2 | | | |
+| 9:12 | 2 | Complete `routes.php`; Fill router.php; Update content of `index.php`: use `helper.php`'s repartir() and passes the routes from `routes.php`; Fill journal | Regex expression | Read through https://cs.lmu.edu/~ray/notes/regex/ pour une compréhension "basique" de comment écrire les regex; |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -54,6 +54,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
 > Réponse :
+> - `...` dans `$action(...)`: appelé spread operator, il transforme les éléments d'un tableau en arguments séparés. Par exemple `$action(...[3])` équivaut à `$action(3)` (3 étant le seul élement du tableau), ce qui permet au routeur d'appeler n'importe quelle action avec le bon nombre de paramètres
+> - 404 VS 405: 404 veut dire que l'adresse n'existe pas du tout. 405 veut dire que l'adresse existe mais la méthode utilisée est incorrecte (par exemple un POST sur `/equipements`). Les distinguer permet de savoir si c'est l'adresse ou la méthode qu'il faut corriger
+> - conversion en entiers: les valeurs capturées par regex sont des `string`. Les convertir avec `intval` donne à l'action un vrai `int` (comme son paramètre `int $id`) et évite de manipuler du texte venant de l'URL dans le reste du code
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
