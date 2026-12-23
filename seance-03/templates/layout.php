@@ -39,6 +39,10 @@
   </header>
 
   <main class="container py-4">
+    <?php if ($flash !== null): ?>
+      <div class="alert alert-success"><?= e($flash) ?></div>
+    <?php endif; ?>
+
     <?= $contenu ?>
   </main>
 

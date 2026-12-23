@@ -36,8 +36,22 @@ function vue(string $gabarit, array $donnees, string $titre): void
     ob_start();
     require RACINE . '/templates/' . $gabarit . '.php';
     $contenu = ob_get_clean(); // for layout
+    $flash = lire_flash();
 
     require RACINE . '/templates/layout.php';
+}
+
+function message_flash(string $message): void
+{
+    $_SESSION['flash'] = $message;
+}
+
+function lire_flash(): ?string
+{
+    $message = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+
+    return $message;
 }
 
 function rediriger(string $chemin): never

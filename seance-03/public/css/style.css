@@ -34,3 +34,10 @@
 
   --bs-btn-focus-shadow-rgb: 34, 46, 118;
 }
+
+.alert-success {
+  --bs-alert-color: #2f4910;
+  --bs-alert-bg: #e4f1d4;
+  --bs-alert-border-color: #c8e2a9;
+  --bs-alert-link-color: #2f4910;
+}

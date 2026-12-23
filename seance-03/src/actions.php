@@ -201,6 +201,7 @@ function action_enregistrer(): void
 
             $pdo->commit();
 
+            message_flash('Prêt enregistré.');
             rediriger('/equipements/' . $equipementId);
         } catch (PDOException $ex) {
             if ($pdo->inTransaction()) {
@@ -252,5 +253,6 @@ function action_retour(int $id): void
         erreur(500, "Erreur lors de l'enregistrement du retour.");
     }
 
+    message_flash('Retour enregistré.');
     rediriger('/equipements/' . $pret['equipement_id']);
 }
