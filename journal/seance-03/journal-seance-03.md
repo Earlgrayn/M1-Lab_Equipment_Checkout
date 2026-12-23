@@ -36,7 +36,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 8: 43 | 1 | Observe request behavior (URI/Chemin/Request); Fill the blanks in `helpers.php` chemin_courant(); PDO connection opens only once no matter how many times `connecter()` is called (`src/db.php`) | None | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -48,6 +48,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
 > Réponse :
+> - `/equipements` VS `/equipements/`: avant `rtrim`, `chemin_courant()` renvoie `/equipements/` avec le slash final donc ce sont deux chaînes différentes pour la même page et une route définie pour `/equipements` ne correspondrait pas à `/equipements/`. Après `rtrim`, le slash final est retiré donc les deux adresses donnent le même chemin `/equipements`
+> - `public/` en racine: le serveur ne peut servir que ce qui se trouve dans son dossier racine. Avec `public/` seul `index.php` est accessible depuis le browser alors qu'avec `seance-03/` comme racine, `src/`, `templates/` et `data/pret.sqlite` pourraient être demandés directement par leur adresse
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
