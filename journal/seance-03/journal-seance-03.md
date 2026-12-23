@@ -41,7 +41,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 9:36 | 3 | Refactor: moving `css/styles.css` into `public`, moving logic blocks into its own file (`actions.php`), views + dataToDisplay are now built within `actions.php` methods; Added more helper func notamment `url()` et `vue()` (`classe_etat()` is just my seance-02 `whichColor()`); Added btn `Enregistrer le retour` | Comment le flow est glued together + how `ob_start()` work | Tracer le flow sur papier then request a simple explanation on how to prepare templates using `ob_start()` |
 | 11:03 | 4 | Answer to the test questions  | None | |
 | 11:10 | 5 | Conducting test on the public folder; Fill the journal | None | |
-| | 6 | | | |
+| 11:24 | 6 | Confirmation message using php session; Added alert-success color override in `styles.css`; Fill the journal | None | |
 
 ### Questions posées par le TP
 
@@ -135,10 +135,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : Démarrer la session avec `session_start()` dans `public/index.php`. Dans `helpers.php`, `message_flash()` garde un message dans `$_SESSION['flash']` et `lire_flash()` le lit puis le supprime avec `unset` pour qu'il ne s'affiche qu'une seule fois. `message_flash()` est appelée juste avant `rediriger()` dans `action_enregistrer()` et `action_retour()`. `vue()` récupère le message et le passe à `layout.php` qui l'affiche dans une alerte `alert-success` (dont la couleur est surchargée dans `style.css` avec le vert de l'ITU)
+- **Résultat** : `journal/seance-03/captures/success-return.png` et `journal/seance-03/captures/success-loan.png`
+- **Limites constatées** : -
 
 ---
 
