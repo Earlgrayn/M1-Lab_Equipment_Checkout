@@ -40,7 +40,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 9:12 | 2 | Complete `routes.php`; Fill router.php; Update content of `index.php`: use `helper.php`'s repartir() and passes the routes from `routes.php`; Fill journal | Regex expression | Read through https://cs.lmu.edu/~ray/notes/regex/ pour une compréhension "basique" de comment écrire les regex; |
 | 9:36 | 3 | Refactor: moving `css/styles.css` into `public`, moving logic blocks into its own file (`actions.php`), views + dataToDisplay are now built within `actions.php` methods; Added more helper func notamment `url()` et `vue()` (`classe_etat()` is just my seance-02 `whichColor()`); Added btn `Enregistrer le retour` | Comment le flow est glued together + how `ob_start()` work | Tracer le flow sur papier then request a simple explanation on how to prepare templates using `ob_start()` |
 | 11:03 | 4 | Answer to the test questions  | None | |
-| | 5 | | | |
+| 11:10 | 5 | Conducting test on the public folder; Fill the journal | None | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -66,7 +66,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Les fichiers de configuration, passwords et les bases de données doivent rester en dehors de `public/` car tout ce qui se trouve dans la racine du serveur peut être demandé directement par son adresse. Seuls le point d'entrée and static files (CSS, images) can be placed in `public/`
 
 ---
 
@@ -88,10 +88,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : `/pret.sqlite` => 200 et le browser télécharge le fichier
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : 404 pour les trois (et aussi 404 pour `/pret.sqlite`). Le serveur ne trouve aucun fichier correspondant dans `public/` donc il exécute `index.php` et le routeur ne trouve aucune route
+- **Explication du risque** : tout ce qui se trouve dans le dossier racine du serveur peut être téléchargé par n'importe qui connaissant l'adresse. Avec la base dans `public/`, tous les emprunteurs et leurs e-mails sont lisibles et ce serait pareil pour un fichier de config contenant un mot de passe
+- **Règle d'architecture retenue** : ne mettre dans `public/` que `index.php` et les static files (CSS, images). La config, les mots de passe, les BDD et le code source restent en dehors
 
 ---
 
