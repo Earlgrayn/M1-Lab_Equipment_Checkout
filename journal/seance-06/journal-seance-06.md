@@ -41,7 +41,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 00:11 | 3 | Write `docker-compose.yml`; Make `config/config.php` read `DB_FILE` with `getenv()`; Test `docker compose up --build`, a loan kept across `down` and `up`, then `down -v`; Fill the journal | None | |
 | 00:25 | 4 | Run experiment A (with volume, `down -v`, without volume, volume restored); `docker volume inspect`; Fill the journal | None | |
 | 00:43 | 5 | Run experiment B; `docker history pret-materiel` and `docker images`; Fill the journal | None | |
-| | 6 | | | |
+| 00:59 | 6 | Add a `healthcheck` to `docker-compose.yml`; Check the status with `docker compose ps`; Break `public/index.php` inside the container to get `unhealthy`; Fill the journal | How to add healthcheck to docker-compose | Consulted https://last9.io/blog/docker-compose-health-checks/ |
 
 ### Questions posées par le TP
 
@@ -216,10 +216,18 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : B, contrôle de santé
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-06/captures/`) :
+  - Ajout d'un `healthcheck` au service `web` dans `docker-compose.yml` avec `curl -f http://localhost/` toutes les 10 s, un délai maximum de 3 s, 3 essais et 10 s de démarrage laissées à Apache
+  - `curl` est déjà dans l'image `php:8.3-apache` donc le `Dockerfile` n'a pas changé
+  - Vérification avec `docker compose ps`, puis en renommant `public/index.php` dans le conteneur pour provoquer une panne
+- **Résultat** :
+  - Juste après `docker compose up -d` le statut est `Up 3 seconds (health: starting)`
+  - Quelques secondes plus tard il passe à `Up 6 seconds (healthy)` et reste `healthy`
+  - Après avoir renommé `public/index.php` dans le conteneur, le statut devient `Up About a minute (unhealthy)` et le dernier contrôle sort avec le code 22 de `curl` (erreur HTTP)
 - **Limites constatées** :
+  - Docker ne fait que marquer le conteneur `unhealthy`, il ne le redémarre pas
+  - Le contrôle ne teste que `/` donc une erreur sur une autre page passe inaperçue
 
 ---
 
