@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003082 |
 | **Nom et prénom** | ANDRIAMANANTENA Ryan |
 | **Date** | 30/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | Environ 2h40 |
 | **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `13:19 - Fill the rest of the journal` |
 | **Système et version de PHP** | Windows, PHP 8.3 |
 
 ---
@@ -145,60 +145,65 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> - Modèle: lit et écrit les données et applique les règles de gestion
+> - Vue: affiche des données déjà prêtes, sans aucun accès à la base
+> - Contrôleur: reçoit la requête, appelle le modèle puis choisit la vue (ou la redirection) et lui transmet les données
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> - Un modèle ne contient ni HTML, ni `$_GET`/`$_POST`, ni redirection
+> - Un contrôleur ou une vue ne contient aucune requête SQL et n'appelle pas `Database`, tout passe par un modèle
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur (enregistré avec `spl_autoload_register`) est appelé par Php quand une classe est utilisée sans avoir été chargée et évite d'écrire un `require` par classe. Il retire le préfixe `App\` du nom complet, remplace `\` par `/` et ajoute `.php` à partir du dossier `app/` donc `App\Models\Pret` donne `app/Models/Pret.php`
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Parce que le modèle ne dépend que de la base, on peut l'appeler directement avec une base temporaire et vérifier ses règles rapidement et de façon répétable (`php tests/modeles.php`), sans cliquer dans des formulaires ni toucher aux vraies données
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> - `static`: appartient à la classe, s'appelle sans créer d'objet et n'a pas de `$this`. Exemple `Equipement::tous()` ou `Database::connexion()`
+> - instance: s'appelle sur un objet créé avec `new` et peut utiliser `$this`. Exemple les méthodes des contrôleurs comme `EquipementController::liste()`, que le routeur appelle sur `new $classe($requete)` et qui lit `$this->requete`
 
 **6. Deux limites de ce MVC fait maison**
 
-> 
+> - Beaucoup de code à maintenir soi-même: le routeur, le chargeur, `Request` et la validation sont écrits à la main alors qu'une bibliothèque les fournit déjà et les teste pour nous
+> - Des fonctionnalités absentes: pas de moteur de gabarits (les vues restent du PHP mélangé au HTML et il faut penser à échapper avec `e()` à la main) et des routes écrites en regex sans nom donc les adresses sont répétées en dur dans les contrôleurs et les vues
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : les namespaces et le chargeur auto (le `namespace` donne le nom complet de la classe et le chargeur retrouve le fichier à partir de ce nom)
+- **Une notion encore floue** : les tests (combien de vérifications écrire et quoi tester à part le comportement attendu (cas limites, erreurs...))
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `tests/modeles.php:78` (`new ReflectionProperty(Database::class, 'pdo')`) - je comprends qu'elle sert à atteindre la propriété privée `$pdo` pour fermer la connexion mais pas comment `Reflection` fonctionne
+- **Part du travail assistée par l'IA** (estimation en %) : 10%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 5** :
+  1. Le routage (`Router` et la table de routes en regex)
+  2. La lecture de la requête (`Request`: `parse_url`, `trim` sur `$_GET` et `$_POST`)
+  3. Le rendu des vues (`Controller::vue()` avec `extract`, `ob_start` et `ob_get_clean`)
+- **Question à poser en début de séance 5** : comment Composer génère-t-il le chargeur automatique à partir de `composer.json` et peut-on garder le préfixe `App\` pour nos propres classes ?
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☒ | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
+- [x] Tag `seance-04` créé et poussé
