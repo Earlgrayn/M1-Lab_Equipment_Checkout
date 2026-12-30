@@ -190,16 +190,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** : relecture du `Dockerfile` en suivant l'explication
 - **Apprentissage (une phrase, avec vos mots)** : `COPY . .` copie le dossier du build vers le dossier de travail de l'image et `ENTRYPOINT` lance toujours le script en premier avec le `CMD` comme argument
 
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
