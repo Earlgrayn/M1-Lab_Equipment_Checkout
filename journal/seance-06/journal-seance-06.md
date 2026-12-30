@@ -8,7 +8,7 @@
 | **Durée réelle** | |
 | **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | |
+| **Dernier commit** | ` - Filling the rest of the journal` |
 | **Système et version de Docker** | Windows, Docker 29.1.3 |
 
 ---
@@ -235,60 +235,60 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+> Une image est un modèle en lecture seule qui contient le système, les logiciels et le code de l'application en couches. Un conteneur est une instance en cours d'exécution d'une image et on peut en lancer plusieurs à partir de la même image
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+> Un volume est un espace de stockage géré par Docker qui survit à la suppression du conteneur. On y place les données qui changent pendant l'utilisation, comme le dossier `data/` avec la base SQLite
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+> Chaque instruction crée une couche mise en cache et dès qu'une couche change, toutes celles qui la suivent sont recalculées. On met donc d'abord ce qui change rarement (les dépendances) et ensuite ce qui change souvent (le code)
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+> Pour changer une valeur sans toucher au code ni reconstruire l'image, ce qui permet d'utiliser la même image sur plusieurs machines avec des valeurs différentes
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+> Un fichier `.dockerignore` fonctionne comme un `.gitignore`, mais pour Docker. Là où `.gitignore` liste les fichiers que git ne doit pas versionner, `.dockerignore` liste ceux que Docker ne doit pas envoyer dans le build
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
+> Avantage: l'application tourne dans le même environnement sur n'importe quelle machine avec une seule commande, sans installer PHP, Apache ni Composer. Limite: les images sont lourdes (775 MB pour cette petite application) et Docker doit être démarré
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : l'ordre des instructions du `Dockerfile` et le cache
+- **Une notion encore floue** : les variables d'environnement dans Docker, c'est-à-dire comment une valeur passe de `ENV` dans le `Dockerfile` ou de `environment` dans Compose jusqu'à `getenv()` dans PHP
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `Dockerfile:4`, le `sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' ...` dont je comprends l'effet mais pas comment l'écrire seul
+- **Part du travail assistée par l'IA** (estimation en %) : 5%
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
-  2.
-  3.
-- **Question à poser en début de séance 7** :
+  1. SQLite est un fichier lu directement par PHP alors qu'un serveur est un programme séparé qui doit être démarré
+  2. On ouvre le fichier par son chemin alors qu'on se connecte à un serveur par une adresse et un port avec un identifiant et un mot de passe
+  3. SQLite ne permet qu'une écriture à la fois (le fichier entier est verrouillé) alors qu'un serveur gère plusieurs écritures et plusieurs clients en même temps
+- **Question à poser en début de séance 7** : -
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☒ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☒ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☒ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☒ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`
-- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-06/` du dépôt public
-- [ ] Captures dans `journal/seance-06/captures/`
-- [ ] Sources placées dans `seance-06/`, commits poussés
-- [ ] Tag `seance-06` créé et poussé
+- [x] `docker compose up --build` démarre l'application sur `http://localhost:8080`
+- [x] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-06/` du dépôt public
+- [x] Captures dans `journal/seance-06/captures/`
+- [x] Sources placées dans `seance-06/`, commits poussés
+- [] Tag `seance-06` créé et poussé
