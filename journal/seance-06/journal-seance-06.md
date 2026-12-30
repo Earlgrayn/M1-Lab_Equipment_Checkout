@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003082 |
 | **Nom et prénom** | ANDRIAMANANTENA Ryan |
 | **Date** | 30/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | Environ 2h20 |
 | **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
-| **Dernier commit** | ` - Filling the rest of the journal` |
+| **Dernier commit** | `f1adcb397adba6d0a97833962e8af6bd342d2d28` |
 | **Système et version de Docker** | Windows, Docker 29.1.3 |
 
 ---
@@ -291,4 +291,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-06/` du dépôt public
 - [x] Captures dans `journal/seance-06/captures/`
 - [x] Sources placées dans `seance-06/`, commits poussés
-- [] Tag `seance-06` créé et poussé
+- [x] Tag `seance-06` créé et poussé
