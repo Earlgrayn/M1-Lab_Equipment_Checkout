@@ -7,6 +7,8 @@ use PDOException;
 
 class Pret
 {
+    private const DUREE_MAX_JOURS = 14;
+
     public static function valeursVides(): array
     {
         return [
@@ -62,6 +64,8 @@ class Pret
 
         if (($sortie && $retour) && ($retour < $sortie)) {
             $erreurs[] = "Le retour prévu ne peut pas être antérieur à la date de sortie.";
+        } elseif (($sortie && $retour) && $sortie->diff($retour)->days > self::DUREE_MAX_JOURS) {
+            $erreurs[] = "Un prêt ne peut pas dépasser " . self::DUREE_MAX_JOURS . " jours.";
         }
 
         $equipementId = Equipement::idParReference($valeurs['equipement']);

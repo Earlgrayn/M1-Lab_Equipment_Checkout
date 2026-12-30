@@ -58,6 +58,8 @@ verifier(Pret::valider($valeurs) === [], 'valider() accepte un cas valide');
 verifier(count(Pret::valider([...$valeurs, 'email' => 'pas-un-email'])) === 1, 'valider() refuse un e-mail invalide');
 verifier(count(Pret::valider([...$valeurs, 'equipement' => 'PC-014'])) === 1, 'valider() refuse un équipement déjà prêté');
 verifier(count(Pret::valider([...$valeurs, 'date_retour' => '2026-12-01'])) === 1, 'valider() refuse un retour avant la sortie');
+verifier(Pret::valider([...$valeurs, 'date_retour' => '2027-01-13']) === [], 'valider() accepte un prêt de 14 jours');
+verifier(count(Pret::valider([...$valeurs, 'date_retour' => '2027-01-14'])) === 1, 'valider() refuse un prêt de 15 jours');
 
 //?=== Pret::enregistrer puis rendre
 $equipementId = Pret::enregistrer($valeurs);
