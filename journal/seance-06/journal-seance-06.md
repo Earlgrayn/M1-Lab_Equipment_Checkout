@@ -39,7 +39,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 22:20 | 1 | Run the first containers (`hello-world`, `php -v`, `php -m`, `docker images`, `docker ps -a`); Run `composer install` and `tests/modeles.php` inside containers; Fill the journal | None | |
 | 22:54 | 2 | Create `docker/apache.conf` and `docker/entrypoint.sh`; Fill the blanks in `Dockerfile`; Create `.dockerignore`; `docker build -t pret-materiel .` then run it on port 8080; Fill the journal | Comprendre les instructions du `Dockerfile` (`sed -ri`, `--from`, `COPY . .`, `ENTRYPOINT` et `CMD`) | Request an explanation of each instruction |
 | 00:11 | 3 | Write `docker-compose.yml`; Make `config/config.php` read `DB_FILE` with `getenv()`; Test `docker compose up --build`, a loan kept across `down` and `up`, then `down -v`; Fill the journal | None | |
-| | 4 | | | |
+| 00:25 | 4 | Run experiment A (with volume, `down -v`, without volume, volume restored); `docker volume inspect`; Fill the journal | None | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -116,7 +116,7 @@ Instructions du `Dockerfile` (les trous à remplir sont `php`, `public`, `applic
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+> Réponse : Le volume est géré par Docker et `docker volume inspect seance-06_donnees` donne le point de montage `/var/lib/docker/volumes/seance-06_donnees/_data` avec le driver `local`. Sous Windows ce chemin est dans la machine virtuelle de Docker Desktop et pas dans un dossier de mon PC. Le seul élément de l'application qui mérite un volume est le dossier `data/` qui contient la base SQLite, car c'est la seule donnée qui change pendant l'utilisation. Le code, les dépendances et les vues reviennent de l'image à chaque démarrage.
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -141,6 +141,10 @@ Instructions du `Dockerfile` (les trous à remplir sont `php`, `public`, `applic
 ## 4. Expériences A et B (parties 4 et 5)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+  - Avec volume : le prêt créé est toujours présent après `docker compose down` puis `up -d` et les logs ne contiennent pas le message de création
+  - Avec `down -v` : le volume est supprimé, l'entrée affiche "Première exécution : création de la base" puis "Base créée : 4 équipements" et la base est revenue à l'état initial (le prêt a disparu)
+  - Sans volume : le prêt est présent tant que le conteneur existe, mais après `down` puis `up -d` il a disparu et le message de création s'affiche à nouveau
+  - Volume rétabli ensuite, fichier Compose identique à l'original
 - **Expérience B : durée de la 2e construction sans modification** :
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
 - **Expérience B : taille de l'image et couche la plus lourde** :
