@@ -41,7 +41,7 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 |---|---|---|---|---|
 | 15:20 | 1 | Composer init + require `flightphp/core`; Add `vendor/` to `.gitignore`; Add the PSR-4 `autoload` in `composer.json` and replace `app/autoload.php` with `vendor/autoload.php`; Fill the journal | `composer require` fails: extension `openssl` non disponible | Activer `extension=openssl` dans `C:\php\php.ini` |
 | 15:46 | 2 | Fill `public/index.php` and the 3 first Flight routes in `config/routes.php`; Add `afficher()`, `erreur()` and `chemin_courant()` in `helpers.php` (`afficher()` replaces `vue()`); Make `AccueilController` and `EquipementController` simple classes; Fill the journal | None | |
-| | 3 | | | |
+| 16:17 | 3 | Migrate `PretController` and the 3 `/prets` routes to Flight; Map `notFound` with `erreur(404)`; Delete `Router.php`, `Request.php` and `Controller.php`; Fill the journal | None | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -74,14 +74,14 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | 200 - le tableau de bord avec les 3 cartes | Oui |
+| `GET /equipements/2` | 200 - la page de détail | Oui |
+| `GET /equipements/abc` | 404 - la page d'erreur dans la mise en page (`notFound`) | Oui |
+| `GET /equipements/999` | 404 - "Équipement introuvable." dans la mise en page | Oui |
+| `POST /prets/nouveau` avec des données invalides | 200 - le formulaire réaffiché avec 5 erreurs | Oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | 303 vers `/equipements/3` (302 à la séance 4) | Oui |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | 405 | Oui |
+| `php tests/modeles.php` | 23 vérifications réussies sur 23 | Oui |
 
 ---
 
