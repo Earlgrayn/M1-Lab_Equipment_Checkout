@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 10:02 | 1 | Create the folder structure from the TP; Fill `Database.php` and `Equipement.php` (+ my own `idParReference()`, previously `getEquipementIdFromRef`); Fill the journal | None | |
-| | 2 | | | |
+| 10:29 | 2 | Fill `autoload.php` and `public/index.php`; Move `config.php` into `config/`; Update `init.php` to use `Database::connexion()`; Test the autoloader with a temporary `essai.php` (deleted after); Fill the journal | `use` VS `require` : comment PHP retrouve le fichier d'une classe | Request a simple explanation on how `spl_autoload_register` and `namespace` work together |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -52,6 +52,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
 > Réponse :
+> - appel de la fonction du chargeur: PHP l'appelle quand une classe est utilisée sans avoir encore été chargée (`new Router()`, `Equipement::tous()`). Le `use` en haut du fichier ne charge rien, il permet seulement d'écrire un nom court au lieu d'un nom complet (Router VS App\Core\Router)
+> - nom de fichier différent du nom de la classe: le chargeur construit le chemin à partir du nom complet de la classe donc si le fichier ne porte pas le même nom, `is_file` échoue, rien n'est chargé et PHP s'arrête avec l'erreur `Class not found`
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -93,23 +95,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : -
+- **Prompt envoyé** : "does this mean that spl thing just adds a require behind the scenes when smth was forgotten to be imported...isn't that kind of ugly, like, hiding plain sight the dependencies used? What could be the use case of this?"
+- **Réponse retenue (résumé)** : `use` ne charge rien, il donne seulement un nom court à une classe. L'autoloader remplace les `require`, pas les `use`, donc la liste des dépendances reste visible en haut du fichier. Il évite de maintenir une liste de `require`, ne charge que les classes réellement utilisées
+- **Réponse rejetée ou modifiée, avec la raison** : -
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `autoload.php` et test avec un `essai.php` temporaire qui appelle `Equipement::tous()` sans aucun `require` de la classe
+- **Apprentissage (une phrase, avec vos mots)** : `use` behaves like an `import` mais qui ne charge rien, le fichier est `require` par l'autoloader seulement au moment où la classe est utilisée
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 2 / niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : -
+- **Prompt envoyé** : "How does the abreviation even work...or the naming actually. The arborescence has small case app/Core but `use` uses App/Core with uppercase. I assume the last part of the `use` is the filename without the `.php` extension"
+- **Réponse retenue (résumé)** : le nom complet d'une classe vient de la ligne `namespace` écrite dans son fichier (comme `namespace App\Models;`). L'autoloader retire le préfixe `App\`, remplace `\` par `/` et ajoute `.php` à partir de `app/`
+- **Réponse rejetée ou modifiée, avec la raison** : la première explication passait par le fonctionnement de l'autoloader alors qu'il suffisait de dire que le nom vient du `namespace` écrit dans le fichier, comme en C# ou en React + TS où le dossier n'est pas non plus le namespace (contrairement à Java et ses Packages)
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture de `autoload.php` et des lignes `namespace` de `Database.php` et `Equipement.php`
+- **Apprentissage (une phrase, avec vos mots)** : Le nom complet d'une classe vient du `namespace` écrit dans son fichier
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
