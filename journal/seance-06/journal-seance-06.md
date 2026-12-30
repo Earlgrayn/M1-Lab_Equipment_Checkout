@@ -36,7 +36,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 22:20 | 1 | Run the first containers (`hello-world`, `php -v`, `php -m`, `docker images`, `docker ps -a`); Run `composer install` and `tests/modeles.php` inside containers; Fill the journal | None | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -47,7 +47,19 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 
 **Partie 1 : que signifie l'option `--rm` ? Que fait l'option `-v` ? Pourquoi la version de PHP du conteneur peut-elle différer de celle de votre machine sans que cela pose problème ?**
 
-> Réponse :
+Sorties et interprétation de chaque commande
+
+| Commande | Sortie | Interprétation |
+|---|---|---|
+| `docker run --rm hello-world` | Image téléchargée puis "Hello from Docker!" | Docker télécharge l'image si elle n'existe pas en local, puis démarre le conteneur qui affiche son message et s'arrête |
+| `docker run --rm php:8.3-cli php -v` | PHP 8.3.38 (cli) avec Zend OPcache | Le PHP vient de l'image et pas de ma machine, rien n'est installé chez moi |
+| `docker run --rm php:8.3-cli php -m` | `PDO`, `pdo_sqlite`, `sqlite3`, `session`, `openssl`, `mbstring`, `json`... | Les extensions dont l'application a besoin sont déjà dans l'image |
+| `docker images` | `hello-world` 25.9 kB, `php:8.3-cli` 750 MB | Une image téléchargée reste en local et sera réutilisée sans nouveau téléchargement |
+| `docker ps -a` | Aucun conteneur de cette séance | `--rm` les a supprimés à leur arrêt |
+| `docker run --rm -v "${PWD}:/app" -w /app composer:2 install` | "Nothing to install, update or remove" puis "Generating autoload files" | Composer tourne dans le conteneur mais travaille sur mon dossier, `vendor/` était déjà à jour par rapport à `composer.lock` |
+| `docker run --rm -v "${PWD}:/app" -w /app php:8.3-cli php tests/modeles.php` | 23/23 vérifications réussies | Les tests passent dans le conteneur sans PHP ni Composer côté machine |
+
+> Réponse : `--rm` supprime le conteneur automatiquement dès qu'il s'arrête. Sans cette option il reste dans `docker ps -a` à l'état arrêté. `-v` monte un dossier de la machine dans le conteneur (`"${PWD}:/app"` fait apparaître le dossier courant dans `/app`) donc les fichiers sont partagés et ce que le conteneur écrit est visible chez moi. L'option `-w` définit le dossier dans lequel la commande s'exécute. La version de PHP peut différer parce que le conteneur embarque son propre PHP avec ses extensions, séparé de celui de ma machine. L'hôte ne fournit que les fichiers et cela ne pose pas de problème tant que le code est compatible avec les deux versions
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
