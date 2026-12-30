@@ -1,0 +1,4 @@
+data/pret.sqlite
+
+tests/tmp/
+vendor/
