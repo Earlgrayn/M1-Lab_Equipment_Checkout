@@ -39,7 +39,7 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| 15:20 | 1 | | | |
+| 15:20 | 1 | Composer init + require `flightphp/core`; Add `vendor/` to `.gitignore`; Add the PSR-4 `autoload` in `composer.json` and replace `app/autoload.php` with `vendor/autoload.php`; Fill the journal | `composer require` fails: extension `openssl` non disponible | Activer `extension=openssl` dans `C:\php\php.ini` |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -51,6 +51,8 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
 > Réponse :
+> - `composer.lock`: contient les versions exactes de chaque paquet installé (Flight et ses dépendances). On le versionne pour que `composer install` sur une autre machine donne exactement le même code que celui que j'ai testé, alors que `composer.json` ne donne que des intervalles de versions (`^3.19`)
+> - `composer install` VS `composer update`: `install` installe les versions écrites dans `composer.lock` (ou le crée s'il n'existe pas) alors que `update` ignore le lock, cherche les versions les plus récentes permises par `composer.json` et réécrit `composer.lock`
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
