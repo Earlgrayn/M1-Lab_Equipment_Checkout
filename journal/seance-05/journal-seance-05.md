@@ -44,7 +44,7 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 | 16:17 | 3 | Migrate `PretController` and the 3 `/prets` routes to Flight; Map `notFound` with `erreur(404)`; Delete `Router.php`, `Request.php` and `Controller.php`; Fill the journal | None | |
 | 16:24 | 4 | Fill the comparison table (séance 4 VS Flight); Fill the journal | None | |
 | | 5 | Read `Route.php` and `Engine.php` in `vendor/flightphp/core`; Test `curl -i` on `GET /prets/3/retour`; Fill the journal | None | |
-| | 6 | | | |
+| | 6 | Challenge A: add `ApiController` and the 2 `/api/equipements` routes; Fill the journal | None | |
 
 ### Questions posées par le TP
 
@@ -150,10 +150,18 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : un `ApiController` avec deux méthodes qui réutilisent les modèles de la séance 4 sans les modifier
+  - `liste()` renvoie `Equipement::tous()` avec `Flight::json()`
+  - `detail()` renvoie `Equipement::trouver()` et, si l'identifiant est inconnu, un message JSON avec le code 404. Un `return` suit cet appel parce que `Flight::json()` écrit la réponse mais n'arrête pas le code
+  - deux routes dans `config/routes.php`: `GET /api/equipements` et `GET /api/equipements/@id:[0-9]+`
+- **Résultat** : résultats de `curl`
+  - `GET /api/equipements`: 200, `Content-Type: application/json` et les 4 équipements dans un tableau
+  - `GET /api/equipements/2`: 200 et `{"id":2,"reference":"PC-014","designation":"Ordinateur portable","etat":"Pr\u00eat\u00e9"}`
+  - `GET /api/equipements/999`: 404, `Content-Type: application/json` et `{"erreur":"\u00c9quipement introuvable."}`
 - **Limites constatées** :
+  - `/api/equipements/abc` ne correspond à aucune route donc la réponse est la page 404 HTML du site et pas du JSON
+  - les accents sont écrits `\u00e9` dans le JSON
 
 ---
 
