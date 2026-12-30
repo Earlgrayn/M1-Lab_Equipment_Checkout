@@ -1,6 +1,4 @@
 <?php
-  $chemin = chemin_courant();
-
   $liens = [
     '/'              => 'Accueil',
     '/equipements'   => 'Équipements',
