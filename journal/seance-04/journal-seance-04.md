@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 10:29 | 2 | Fill `autoload.php` and `public/index.php`; Move `config.php` into `config/`; Update `init.php` to use `Database::connexion()`; Test the autoloader with a temporary `essai.php` (deleted after); Fill the journal | `use` VS `require` : comment PHP retrouve le fichier d'une classe | Request a simple explanation on how `spl_autoload_register` and `namespace` work together |
 | 11:10 | 3 | Fill `Request`, `Controller`, `Router`, the three controllers and `Pret`; Fill `config/routes.php` and `app/helpers.php`; Move the views to `app/Views/` (`$chemin` now given by `vue()` instead of `chemin_courant()` in `layout.php`); Delete `src/` and `templates/`; Test every route from séance 3; Fill the journal | None | |
 | 12:19 | 4 | Fill `tests/modeles.php` with a temporary db inside `tests/tmp/`; Make `DB_FILE` overridable in `config.php`; Fill the journal | Supprimer la base temporaire à la fin (SQLite garde le fichier ouvert sous Windows) | Remettre `Database::$pdo` à `null` avec `ReflectionProperty` avant le `unlink` |
-| | 5 | | | |
+| 12:35 | 5 | Add the 14 days rule in `Pret::valider()` (+ 2 tests in `tests/modeles.php`); Run the three `grep` audits; Fill the journal | None | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -69,6 +69,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
 > Réponse :
+> - fichiers modifiés: un seul fichier de l'application, `app/Models/Pret.php` (la règle dans `valider()`). J'ai aussi modifié `tests/modeles.php` pour ajouter deux vérifications
+> - comparaison avec la séance 2: l'effort en nombre de fichiers est le même (un seul, `formulaire.php`), mais là-bas il fallait retrouver `validate()` au milieu du HTML et du traitement du POST et on ne pouvait pas la tester sans navigateur. Ici la règle est dans le modèle, qui ne contient que des données et des règles de gestion
 
 ---
 
@@ -77,18 +79,18 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
 | Nombre de vérifications écrites et nombre réussies | 21 écrites et 21 réussies (code de sortie 0) | Oui |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| `grep -rn "Database" app/Controllers app/Views` | Aucune ligne affichée | Oui |
+| `grep -rnE "echo|<html|<div" app/Models` | Aucune ligne affichée | Oui |
+| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | Aucune ligne affichée | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | Mêmes codes qu'à la séance 3 (200, 404, 405, 302, plus 409 sur un second retour) | Oui |
 
 ---
 
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
-- **Même modification dans la séance 2 : fichiers concernés** :
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** : dans `Pret::valider()`, un prêt de plus de 14 jours (`DUREE_MAX_JOURS`) donne l'erreur "Un prêt ne peut pas dépasser 14 jours.". Un seul fichier de l'application modifié, `app/Models/Pret.php`, plus `tests/modeles.php` pour ajouter 2 vérifications
+- **Même modification dans la séance 2 : fichiers concernés** : un seul aussi, `formulaire.php`, puisque `validate()` y était écrite, au milieu du HTML et de la gestion du POST
+- **Conclusion sur la séparation des responsabilités** : le nombre de fichiers est le même mais la règle se trouve maintenant à un seul endroit prévu pour elle (le modèle) et rien d'autre n'a eu besoin de changer. Elle se teste aussi sans navigateur avec `tests/modeles.php`, ce qui n'était pas possible avec `formulaire.php` puisque la validation y était mélangée avec le HTML
 
 ---
 
