@@ -40,7 +40,7 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 15:20 | 1 | Composer init + require `flightphp/core`; Add `vendor/` to `.gitignore`; Add the PSR-4 `autoload` in `composer.json` and replace `app/autoload.php` with `vendor/autoload.php`; Fill the journal | `composer require` fails: extension `openssl` non disponible | Activer `extension=openssl` dans `C:\php\php.ini` |
-| | 2 | | | |
+| 15:46 | 2 | Fill `public/index.php` and the 3 first Flight routes in `config/routes.php`; Add `afficher()`, `erreur()` and `chemin_courant()` in `helpers.php` (`afficher()` replaces `vue()`); Make `AccueilController` and `EquipementController` simple classes; Fill the journal | None | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -57,6 +57,8 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
 > Réponse :
+> - qui crée le contrôleur: Flight. On lui donne seulement la classe PHP et la méthode à exécuter (`[EquipementController::class, 'detail']`) pour l'URL et la méthode HTTP de la route, et c'est lui qui crée l'objet puis appelle la méthode, alors qu'avec mon routeur de la séance 4 je faisais moi-même le `new $classe($requete)`
+> - paramètre `int $id`: Flight passe les valeurs de l'URL sous forme de `string` et `Dispatcher.php` est en `declare(strict_types=1)`, donc PHP refuse la conversion automatique, même pour une adresse valide comme `/u/2`. Message exact: `Uncaught TypeError: App\Controllers\EssaiController::entier(): Argument #1 ($id) must be of type int, string given, called in .../vendor/flightphp/core/flight/core/Dispatcher.php on line 344`. Il faut donc déclarer `string $id` et convertir avec `(int) $id` dans le contrôleur
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
