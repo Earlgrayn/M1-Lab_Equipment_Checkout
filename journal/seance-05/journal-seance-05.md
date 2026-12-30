@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003082 |
 | **Nom et prénom** | ANDRIAMANANTENA Ryan |
 | **Date** | 30/12/26 |
-| **Durée réelle** | |
+| **Durée réelle** | Environ 3h sans compter les breaks |
 | **Dépôt public** | https://github.com/Earlgrayn/M1-Lab_Equipment_Checkout |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit** | |
+| **Dernier commit** | `19:29 - Filling the rest of the journal` |
 | **Système et version de Composer et PHP** | Windows, Composer 2.9, PHP 8.3 |
 
 ---
@@ -43,8 +43,8 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 | 15:46 | 2 | Fill `public/index.php` and the 3 first Flight routes in `config/routes.php`; Add `afficher()`, `erreur()` and `chemin_courant()` in `helpers.php` (`afficher()` replaces `vue()`); Make `AccueilController` and `EquipementController` simple classes; Fill the journal | None | |
 | 16:17 | 3 | Migrate `PretController` and the 3 `/prets` routes to Flight; Map `notFound` with `erreur(404)`; Delete `Router.php`, `Request.php` and `Controller.php`; Fill the journal | None | |
 | 16:24 | 4 | Fill the comparison table (séance 4 VS Flight); Fill the journal | None | |
-| | 5 | Read `Route.php` and `Engine.php` in `vendor/flightphp/core`; Test `curl -i` on `GET /prets/3/retour`; Fill the journal | None | |
-| | 6 | Challenge A: add `ApiController` and the 2 `/api/equipements` routes; Fill the journal | None | |
+| 18:17 | 5 | Read `Route.php` and `Engine.php` in `vendor/flightphp/core`; Test `curl -i` on `GET /prets/3/retour`; Fill the journal | Comprendre ce que fait `Route.php:151-161` et où `Engine.php` décide du 405 et du 303 | Request an explanation of both (voir journal IA) |
+| 18:50 | 6 | Challenge A: add `ApiController` and the 2 `/api/equipements` routes; Fill the journal | None | |
 
 ### Questions posées par le TP
 
@@ -78,8 +78,8 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
 > Réponse :
-> - différences avec mon routeur: Flight envoie l'en-tête `Allow` avec le 405 (le mien non), accepte le slash final tout seul grâce au `/?` ajouté à la fin du pattern (`Route.php` ligne 163) alors que mon `Request::chemin()` utilisait `rtrim`, et ne tient pas compte de la casse par défaut (`caseSensitive = false` dans `Router.php`) donc `/EQUIPEMENTS` donne 200 alors que mon routeur donnait 404. Sa page 405 est aussi du texte brut et pas ma mise en page
-> - lecture du code source: la documentation dit qu'une route accepte une expression régulière mais seul le code montre ce qu'elle devient (`(?P<id>[0-9]+)`) et où sont décidés le 405, l'en-tête `Allow` et le code 303 par défaut
+> - différences avec mon routeur: Flight envoie le header `Allow` avec le 405 (le mien non), accepte le slash final tout seul grâce au `/?` ajouté à la fin du pattern (`Route.php` ligne 163) alors que mon `Request::chemin()` utilisait `rtrim`, et ne tient pas compte de la casse par défaut (`caseSensitive = false` dans `Router.php`) donc `/EQUIPEMENTS` donne 200 alors que mon routeur donnait 404. Sa page 405 est aussi du texte brut et pas ma mise en page
+> - lecture du code source: la documentation dit qu'une route accepte une expression régulière mais seul le code montre ce qu'elle devient (`(?P<id>[0-9]+)`) et où sont décidés le 405, le header `Allow` et le code 303 par défaut
 
 ---
 
@@ -101,9 +101,9 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
 - **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : `vendor/flightphp/core/flight/net/Route.php`, dans `matchUrl()` (lignes 151 à 161). Un `preg_replace_callback` cherche `@nom` ou `@nom:pattern` (`#@([\w]+)(:([^/\(\)]*))?#`) et le remplace par un groupe nommé, donc `@id:[0-9]+` devient `(?P<id>[0-9]+)`. Sans pattern, il devient `(?P<id>[^/\?]+)`
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405 Method Not Allowed, avec l'en-tête `Allow: POST, OPTIONS`
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405 Method Not Allowed, avec le header `Allow: POST, OPTIONS`
   - Où: `Engine.php`, lignes 698 à 704. Après le dispatch, si aucune route n'a été exécutée, Flight regarde si une route correspondait à l'URL avec une autre méthode. Si oui, il appelle `methodNotFound()` (405), sinon `notFound()` (404)
-  - Ce que fait `methodNotFound()` (ligne 912): elle ajoute l'en-tête `Allow` avec les méthodes permises puis envoie la réponse 405 avec `halt()`
+  - Ce que fait `methodNotFound()` (ligne 912): elle ajoute le header `Allow` avec les méthodes permises puis envoie la réponse 405 avec `halt()`
 - **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 (See Other) contre 302 à la séance 4
   - Où: `Engine.php`, ligne 928. La fonction `_redirect()` a `303` comme valeur par défaut de son paramètre `$code`
   - Séance 4: `header('Location: ...')` sans code donne 302 par défaut en PHP
@@ -129,7 +129,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Partie / niveau** : Partie 5 / niveau 2
 - **Essai seul avant le prompt (durée, résultat)** : 30mn (?)
 - **Prompt envoyé** : "In `Engine.php`, where is the 405 decided when a route exists but with another HTTP method and where does `redirect()` get its default 303? Point me to the lines and explain briefly what each one does"
-- **Réponse retenue (résumé)** : le 405 se décide en trois temps. `Router.php` (lignes 286 à 290) garde en mémoire une route dont l'URL correspond mais pas la méthode. Puis `Engine.php` (lignes 698 à 704) choisit `methodNotFound()` si cette route existe et `notFound()`. Enfin `_methodNotFound()` (lignes 912 à 921) ajoute l'en-tête `Allow` et envoie le 405 avec `halt()`. Le 303 vient de la valeur par défaut du paramètre `$code` de `_redirect()` (`Engine.php` ligne 928) qui envoie la réponse tout de suite, donc le code après `Flight::redirect()` s'exécute encore sans un `return`
+- **Réponse retenue (résumé)** : le 405 se décide en trois temps. `Router.php` (lignes 286 à 290) garde en mémoire une route dont l'URL correspond mais pas la méthode. Puis `Engine.php` (lignes 698 à 704) choisit `methodNotFound()` si cette route existe et `notFound()`. Enfin `_methodNotFound()` (lignes 912 à 921) ajoute le header `Allow` et envoie le 405 avec `halt()`. Le 303 vient de la valeur par défaut du paramètre `$code` de `_redirect()` (`Engine.php` ligne 928) qui envoie la réponse tout de suite, donc le code après `Flight::redirect()` s'exécute encore sans un `return`
 - **Réponse rejetée ou modifiée, avec la raison** : -
 - **Vérification effectuée (documentation, test, relecture du code)** : relecture des lignes citées dans `Router.php` et `Engine.php`
 - **Apprentissage (une phrase, avec vos mots)** : Flight retient la route dont l'URL correspond mais pas la méthode et c'est ce qui lui permet de répondre 405 au lieu de 404
@@ -169,60 +169,62 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer installe les bibliothèques dont le projet dépend (comme Flight) avec leurs propres dépendances, en notant les versions dans `composer.json` et `composer.lock`. Il génère aussi `vendor/autoload.php`, un chargeur automatique qui charge les classes des bibliothèques et celles du projet donc plus besoin d'écrire soi-même les `require`
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> `composer.lock` contient les versions exactes installées donc quelqu'un qui fait `composer install` obtient le même code que celui testé. `vendor/` est lourd et se reconstruit entièrement à partir de `composer.json` et `composer.lock`
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Avec `Flight::route('HTTP_METHOD /pattern', [Classe::class, 'methode'])`, càd on donne à Flight la méthode HTTP, le pattern de l'URL et un tableau avec la classe du contrôleur et le nom de la méthode à exécuter. Quand une requête correspond à la fois à la méthode HTTP et au pattern, Flight crée l'objet de la classe et appelle la méthode avec les paramètres du pattern (`@nom`) sous forme de `string`
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> La redirection: `Flight::redirect()` envoie un 303 par défaut alors que mon `header('Location: ...')` de la séance 4 donnait un 302. Autre différence, Flight envoie le header `Allow` avec le 405
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> - les modèles (accès aux données avec PDO, `Equipement` et `Pret`)
+> - la validation du formulaire et les règles de gestion (par exemple la durée maximale de 14 jours), ainsi que les gabarits HTML
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> - utiliser: il fournit un routeur, la lecture de la requête et les redirections déjà écrits et testés, donc moins de code à maintenir soi-même
+> - s'en passer: on dépend d'une bibliothèque dont on doit suivre les versions et dont certains comportements (comme le 303 ou la gestion du 405) sont imposés
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : la déclaration d'une route avec contrainte
+- **Une notion encore floue** : les groupes nommés des regex (`(?P<id>[0-9]+)`) et comment leurs valeurs sont retrouvées après le `preg_match`
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : `Route.php:151` de Flight (`preg_replace_callback` avec `use (&$ids)`) - je comprends que `$ids` garde les noms des paramètres trouvés mais pas vraiment comment le passage par référence dans la fonction fonctionne
+- **Part du travail assistée par l'IA** (estimation en %) : 15%
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
+  1. `docker --version` : Docker version 29.1.3, build f52814d
+  2. `docker compose version` : Docker Compose version v2.40.3-desktop.1
   3.
-- **Question à poser en début de séance 6** :
+- **Question à poser en début de séance 6** : -
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☒ | ☐ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | ☒ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☒ | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | ☒ | ☐ |
+| Comparer code maison et framework | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
+- [x] Tag `seance-05` créé et poussé
