@@ -27,6 +27,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Rappelez les trois éléments de code écrits à la main que vous aviez notés à la fin de la séance 4.
 
+1. Le routage (`Router` et la table de routes en regex)
+2. La lecture de la requête (`Request`: `parse_url`, `trim` sur `$_GET` et `$_POST`)
+3. Le rendu des vues (`Controller::vue()` avec `extract`, `ob_start` et `ob_get_clean`)
+
+La question notée pour le début de la séance 5 était: comment Composer génère-t-il le chargeur automatique à partir de `composer.json` et peut-on garder le préfixe `App\` pour nos propres classes ?
+
 ---
 
 ## 2. Journal des étapes
