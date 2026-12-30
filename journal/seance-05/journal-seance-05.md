@@ -43,7 +43,7 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 | 15:46 | 2 | Fill `public/index.php` and the 3 first Flight routes in `config/routes.php`; Add `afficher()`, `erreur()` and `chemin_courant()` in `helpers.php` (`afficher()` replaces `vue()`); Make `AccueilController` and `EquipementController` simple classes; Fill the journal | None | |
 | 16:17 | 3 | Migrate `PretController` and the 3 `/prets` routes to Flight; Map `notFound` with `erreur(404)`; Delete `Router.php`, `Request.php` and `Controller.php`; Fill the journal | None | |
 | 16:24 | 4 | Fill the comparison table (séance 4 VS Flight); Fill the journal | None | |
-| | 5 | | | |
+| | 5 | Read `Route.php` and `Engine.php` in `vendor/flightphp/core`; Test `curl -i` on `GET /prets/3/retour`; Fill the journal | None | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -78,6 +78,8 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
 > Réponse :
+> - différences avec mon routeur: Flight envoie l'en-tête `Allow` avec le 405 (le mien non), accepte le slash final tout seul grâce au `/?` ajouté à la fin du pattern (`Route.php` ligne 163) alors que mon `Request::chemin()` utilisait `rtrim`, et ne tient pas compte de la casse par défaut (`caseSensitive = false` dans `Router.php`) donc `/EQUIPEMENTS` donne 200 alors que mon routeur donnait 404. Sa page 405 est aussi du texte brut et pas ma mise en page
+> - lecture du code source: la documentation dit qu'une route accepte une expression régulière mais seul le code montre ce qu'elle devient (`(?P<id>[0-9]+)`) et où sont décidés le 405, l'en-tête `Allow` et le code 303 par défaut
 
 ---
 
@@ -98,9 +100,13 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : `vendor/flightphp/core/flight/net/Route.php`, dans `matchUrl()` (lignes 151 à 161). Un `preg_replace_callback` cherche `@nom` ou `@nom:pattern` (`#@([\w]+)(:([^/\(\)]*))?#`) et le remplace par un groupe nommé, donc `@id:[0-9]+` devient `(?P<id>[0-9]+)`. Sans pattern, il devient `(?P<id>[^/\?]+)`
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405 Method Not Allowed, avec l'en-tête `Allow: POST, OPTIONS`
+  - Où: `Engine.php`, lignes 698 à 704. Après le dispatch, si aucune route n'a été exécutée, Flight regarde si une route correspondait à l'URL avec une autre méthode. Si oui, il appelle `methodNotFound()` (405), sinon `notFound()` (404)
+  - Ce que fait `methodNotFound()` (ligne 912): elle ajoute l'en-tête `Allow` avec les méthodes permises puis envoie la réponse 405 avec `halt()`
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : 303 (See Other) contre 302 à la séance 4
+  - Où: `Engine.php`, ligne 928. La fonction `_redirect()` a `303` comme valeur par défaut de son paramètre `$code`
+  - Séance 4: `header('Location: ...')` sans code donne 302 par défaut en PHP
 
 ---
 
@@ -110,23 +116,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 5 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 15mn
+- **Prompt envoyé** : "Mind explaining what's going on in Route.php:151-161?"
+- **Réponse retenue (résumé)** : un `preg_replace_callback` remplace chaque `@nom:pattern` du pattern de la route par un groupe nommé `(?P<nom>pattern)`, donc `@id:[0-9]+` devient `(?P<id>[0-9]+)` (sans `:pattern`, il accepte n'importe quel texte sans `/`). Le `preg_match` qui suit retrouve ensuite chaque valeur par son nom et la passe au contrôleur
+- **Réponse rejetée ou modifiée, avec la raison** : -
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture des lignes 151 à 161 de `Route.php` en suivant l'explication et comparaison avec le comportement observé (`/equipements/abc` donne 404 alors que `/equipements/2` marche)
+- **Apprentissage (une phrase, avec vos mots)** : Flight remplace chaque `@id:[0-9]+` par un groupe nommé `(?P<id>[0-9]+)` et c'est le nom du groupe qui permet de retrouver la valeur et de la passer au contrôleur, alors que mon routeur de la séance 4 utilisait des groupes numérotés avec `array_shift`
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Partie / niveau** : Partie 5 / niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 30mn (?)
+- **Prompt envoyé** : "In `Engine.php`, where is the 405 decided when a route exists but with another HTTP method and where does `redirect()` get its default 303? Point me to the lines and explain briefly what each one does"
+- **Réponse retenue (résumé)** : le 405 se décide en trois temps. `Router.php` (lignes 286 à 290) garde en mémoire une route dont l'URL correspond mais pas la méthode. Puis `Engine.php` (lignes 698 à 704) choisit `methodNotFound()` si cette route existe et `notFound()`. Enfin `_methodNotFound()` (lignes 912 à 921) ajoute l'en-tête `Allow` et envoie le 405 avec `halt()`. Le 303 vient de la valeur par défaut du paramètre `$code` de `_redirect()` (`Engine.php` ligne 928) qui envoie la réponse tout de suite, donc le code après `Flight::redirect()` s'exécute encore sans un `return`
+- **Réponse rejetée ou modifiée, avec la raison** : -
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture des lignes citées dans `Router.php` et `Engine.php`
+- **Apprentissage (une phrase, avec vos mots)** : Flight retient la route dont l'URL correspond mais pas la méthode et c'est ce qui lui permet de répondre 405 au lieu de 404
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
