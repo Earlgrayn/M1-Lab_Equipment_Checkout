@@ -42,7 +42,7 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 | 15:20 | 1 | Composer init + require `flightphp/core`; Add `vendor/` to `.gitignore`; Add the PSR-4 `autoload` in `composer.json` and replace `app/autoload.php` with `vendor/autoload.php`; Fill the journal | `composer require` fails: extension `openssl` non disponible | Activer `extension=openssl` dans `C:\php\php.ini` |
 | 15:46 | 2 | Fill `public/index.php` and the 3 first Flight routes in `config/routes.php`; Add `afficher()`, `erreur()` and `chemin_courant()` in `helpers.php` (`afficher()` replaces `vue()`); Make `AccueilController` and `EquipementController` simple classes; Fill the journal | None | |
 | 16:17 | 3 | Migrate `PretController` and the 3 `/prets` routes to Flight; Map `notFound` with `erreur(404)`; Delete `Router.php`, `Request.php` and `Controller.php`; Fill the journal | None | |
-| | 4 | | | |
+| 16:24 | 4 | Fill the comparison table (séance 4 VS Flight); Fill the journal | None | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -62,7 +62,18 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---|
+| Lecture de la méthode et du chemin | `Request::methode()` et `chemin()` (`$_SERVER`, `parse_url`, `rtrim`) | `Flight::request()->method` et `->url`, avec `chemin_courant()` pour retirer les paramètres | 10 |
+| Correspondance des routes | `Router::repartir()` : boucle sur la table, `preg_match`, comparaison de la méthode | `Flight::route('GET /equipements', [...])` | 25 |
+| Paramètres d'URL | `array_shift`, `array_map('intval', ...)` et spread operator | `@id:[0-9]+` dans la route (la conversion en `int` reste dans le contrôleur) | 3 |
+| Lecture de GET et POST | `Request::get()`, `post()` et `nettoyer()` | `Flight::request()->query` et `->data` (le `trim` reste dans le contrôleur) | 10 |
+| Rendu des vues | `Controller::vue()` avec `extract`, `ob_start` et `ob_get_clean` | `Flight::render()` appelé par `afficher()` | 7 |
+| Réponses 404 et 405 | fin de `Router::repartir()` : `erreur(405)` si le chemin existe, sinon `erreur(404)` | 405 géré par Flight, 404 par `Flight::map('notFound', ...)` | 5 |
+| Redirection | `Controller::rediriger()` (`header('Location: ...')` et `exit`) | `Flight::redirect()` | 6 |
+| Chargement des classes | `app/autoload.php` avec `spl_autoload_register` | `vendor/autoload.php` de Composer (PSR-4) | 12 |
+
+> Réponse : Flight prend en charge le routage (correspondance des routes, extraction des paramètres, 405), la lecture de la requête, le rendu des vues et les redirections, et Composer le chargement des classes. Il reste à ma charge les modèles (`Equipement`, `Pret`, `Database`), la validation et les règles de gestion (comme les 14 jours), les gabarits et la mise en page, les messages flash, les helpers (`e()`, `url()`, `afficher()`, `erreur()`) et les tests
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
