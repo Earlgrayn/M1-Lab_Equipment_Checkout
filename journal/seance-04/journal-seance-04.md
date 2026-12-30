@@ -35,7 +35,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 |---|---|---|---|---|
 | 10:02 | 1 | Create the folder structure from the TP; Fill `Database.php` and `Equipement.php` (+ my own `idParReference()`, previously `getEquipementIdFromRef`); Fill the journal | None | |
 | 10:29 | 2 | Fill `autoload.php` and `public/index.php`; Move `config.php` into `config/`; Update `init.php` to use `Database::connexion()`; Test the autoloader with a temporary `essai.php` (deleted after); Fill the journal | `use` VS `require` : comment PHP retrouve le fichier d'une classe | Request a simple explanation on how `spl_autoload_register` and `namespace` work together |
-| | 3 | | | |
+| 11:10 | 3 | Fill `Request`, `Controller`, `Router`, the three controllers and `Pret`; Fill `config/routes.php` and `app/helpers.php`; Move the views to `app/Views/` (`$chemin` now given by `vue()` instead of `chemin_courant()` in `layout.php`); Delete `src/` and `templates/`; Test every route from séance 3; Fill the journal | None | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -58,6 +58,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
 > Réponse :
+> - `erreur()` publique: le routeur doit pouvoir l'appeler lui-même pour les erreurs 404 et 405, qui n'appartiennent à aucun contrôleur. Il crée donc un `Controller` de base et appelle `erreur()` dessus, ce qui n'est possible que si la méthode est publique (une méthode `protected` ne s'appelle que depuis la classe ou ses enfants)
+> - validation dans le modèle: les règles de gestion sont écrites une seule fois à côté des données qu'elles protègent, donc le contrôleur reste court (il appelle `Pret::valider()` et affiche les erreurs) et la même validation peut être appelée depuis un autre contrôleur ou depuis `tests/modeles.php` sans navigateur
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
