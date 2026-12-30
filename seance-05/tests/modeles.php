@@ -8,8 +8,8 @@ if (is_file(DB_FILE)) {
     unlink(DB_FILE);
 }
 
+require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../config/config.php';
-require RACINE . '/app/autoload.php';
 
 use App\Core\Database;
 use App\Models\Equipement;

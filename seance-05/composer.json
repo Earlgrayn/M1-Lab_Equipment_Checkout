@@ -6,6 +6,11 @@
             "email": "117043408+Earlgrayn@users.noreply.github.com"
         }
     ],
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
     "require": {
         "flightphp/core": "^3.19"
     }

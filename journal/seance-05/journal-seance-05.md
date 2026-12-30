@@ -39,7 +39,7 @@ La question notée pour le début de la séance 5 était: comment Composer gén�
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 15:20 | 1 | | | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
