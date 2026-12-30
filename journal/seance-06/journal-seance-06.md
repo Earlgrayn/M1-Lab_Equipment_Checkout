@@ -37,7 +37,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 22:20 | 1 | Run the first containers (`hello-world`, `php -v`, `php -m`, `docker images`, `docker ps -a`); Run `composer install` and `tests/modeles.php` inside containers; Fill the journal | None | |
-| | 2 | | | |
+| 22:54 | 2 | Create `docker/apache.conf` and `docker/entrypoint.sh`; Fill the blanks in `Dockerfile`; Create `.dockerignore`; `docker build -t pret-materiel .` then run it on port 8080; Fill the journal | Comprendre les instructions du `Dockerfile` (`sed -ri`, `--from`, `COPY . .`, `ENTRYPOINT` et `CMD`) | Request an explanation of each instruction |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -63,7 +63,50 @@ Sorties et interprétation de chaque commande
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+Fichiers fournis, ligne par ligne
+
+`docker/apache.conf`
+
+| Ligne | Rôle |
+|---|---|
+| `<Directory /var/www/html/public>` | Les règles qui suivent s'appliquent au dossier `public/` dans le conteneur |
+| `AllowOverride None` | Apache ignore les fichiers `.htaccess`, seule cette configuration compte |
+| `Require all granted` | Tout le monde peut lire ce dossier, sans cette ligne Apache répondrait 403 |
+| `FallbackResource /index.php` | Toute URL qui ne correspond à aucun fichier réel est envoyée à `index.php`, c'est ce qui permet à Flight de recevoir `/equipements/3` (avec `php -S` le serveur intégré le faisait seul) |
+
+`docker/entrypoint.sh`
+
+| Ligne | Rôle |
+|---|---|
+| `#!/bin/sh` | Le script s'exécute avec le shell `sh` |
+| `set -e` | Le script s'arrête dès qu'une commande échoue |
+| `cd /var/www/html` | Se place dans le dossier du projet |
+| `if [ ! -f "${DB_FILE:-data/pret.sqlite}" ]; then` | Teste si le fichier de base n'existe pas, avec `DB_FILE` si la variable est définie et `data/pret.sqlite` sinon |
+| `echo "Première exécution : création de la base"` | Écrit le message qui apparaît dans les logs au premier démarrage |
+| `runuser -u www-data -- php init.php` | Crée la base en tant que `www-data`, l'utilisateur d'Apache, pour que PHP puisse ensuite écrire dans le fichier |
+| `fi` | Fin du `if` |
+| `exec "$@"` | Remplace le script par la commande reçue en argument (le `CMD`, ici `apache2-foreground`), Apache devient ainsi le processus principal du conteneur |
+
+Instructions du `Dockerfile` (les trous à remplir sont `php`, `public`, `application`, `install` et `80`, et `ENTRYPOINT` pointe vers `entrypoint.sh`)
+
+| Instruction | Rôle |
+|---|---|
+| `FROM php:8.3-apache` | Image de départ avec PHP 8.3 et Apache |
+| `ENV APACHE_DOCUMENT_ROOT=...` | Variable d'environnement visible par les instructions suivantes et par Apache |
+| `RUN sed -ri -e 's!...!...!g' ...` | Remplace `/var/www/html` par `${APACHE_DOCUMENT_ROOT}` dans les fichiers de `sites-available`, ce qui fait servir `public/` |
+| `COPY docker/apache.conf ...` puis `RUN a2enconf application` | Copie la configuration puis l'active |
+| `RUN apt-get update && apt-get install ...` | Installe `git` et `unzip` dont Composer a besoin, puis supprime le cache d'`apt` pour garder l'image légère |
+| `COPY --from=composer:2 ...` | Récupère le programme `composer` depuis l'image `composer:2` |
+| `WORKDIR /var/www/html` | Dossier courant dans l'image pour les instructions suivantes et pour le conteneur |
+| `COPY composer.json composer.lock ./` puis `RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist` | Installe les dépendances en premier, sans les outils de développement, sans scripts, sans autoloader (`app/` n'est pas encore copié) et avec des archives plutôt que des clones git |
+| `COPY . .` | Copie le projet (sans ce que `.dockerignore` exclut) dans le dossier de travail de l'image |
+| `RUN composer dump-autoload --optimize && mkdir -p data && chown -R www-data:www-data data` | Génère l'autoloader avec une table des classes, puis crée `data/` et la donne à `www-data` pour que PHP puisse y écrire la base |
+| `COPY docker/entrypoint.sh ...` puis `RUN chmod +x ...` | Copie le script et le rend exécutable |
+| `EXPOSE 80` | Indique que le conteneur écoute sur le port 80, rien n'est publié tant qu'on n'utilise pas `-p` |
+| `ENTRYPOINT ["entrypoint.sh"]` | Programme lancé en premier à chaque démarrage |
+| `CMD ["apache2-foreground"]` | Argument par défaut de l'entrypoint, qui le lance avec `exec "$@"` |
+
+> Réponse : On copie `composer.json` et `composer.lock` avant le reste du code parce que Docker met chaque couche en cache. La couche `composer install` n'est recalculée que si ces deux fichiers changent, donc modifier le code ne relance pas l'installation des dépendances qui est l'étape la plus lente. À la deuxième construction sans modification toutes les couches sont reprises du cache (12 étapes marquées `CACHED`) et la construction prend environ 3 secondes. Apache sert `public/` pour que seuls les fichiers prévus soient atteignables par une URL. `app/`, `config/`, `data/` (la base SQLite), `vendor/` et `composer.json` restent hors de portée du navigateur
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
@@ -108,13 +151,32 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 2 / niveau 1
 - **Essai seul avant le prompt (durée, résultat)** :
 - **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+
+  ```
+  what is the job of apache.conf and entrypoint?
+  In dockerfile:
+  * I assume the ENV varName=varValueWhichIsAPath is like the usual env variable on windows
+  * what is RUN sed... -ri? -e? and then that weird path/regex?
+  * COPY I know how it works: pathToFileToCopy  destintationPath
+  * what is a2enconf?
+  * RUN is basically running commands on the container terminal
+  * the next COPY is confusing tho...--from=smth:number path1 path2?
+  * a workdir? Does it change anything? Where were we working before this line?
+  * COPY, the normal one
+  * RUN another command. but the additional parameters is a bit confusing tho, no-dev? no scripts, no autoloader, and prefer dist?
+  * COPY, another weird one, two dots? Does this mean copy whatever is in the current directory of the PC to the current directory of the container? That sounds a bit odd, like isnt the container running on root or smth? Or was it changed from the workdir. Actually workdir is for the PC or the container?
+  * normal copy and RUN
+  * Expose port
+  * Entrypoint? What for?
+  * and what is this CMD?
+  ```
+- **Réponse retenue (résumé)** : `apache.conf` renvoie toute URL sans fichier correspondant vers `index.php` et `entrypoint.sh` crée la base au premier démarrage avant de lancer Apache avec `exec "$@"`. Dans le `Dockerfile` `sed -ri` modifie des fichiers sur place (`s!ancien!nouveau!g`), `a2enconf` active une configuration Apache, `--from=composer:2` copie un fichier depuis une autre image, `WORKDIR` fixe le dossier courant dans l'image et `COPY . .` copie le dossier du build (celui donné à `docker build`) vers ce dossier de travail. Les options de `composer install` (`--no-dev`, `--no-scripts`, `--no-autoloader`, `--prefer-dist`) évitent les outils de dev, les scripts, l'autoloader (pas encore de `app/`) et les clones git. `EXPOSE` ne fait que documenter le port, `ENTRYPOINT` est lancé en premier et reçoit le `CMD` comme arguments
+- **Réponse rejetée ou modifiée, avec la raison** : Ma supposition que `RUN` s'exécute dans le terminal du conteneur était à corriger car `RUN` s'exécute pendant la construction de l'image dans un conteneur temporaire
+- **Vérification effectuée (documentation, test, relecture du code)** : relecture du `Dockerfile` en suivant l'explication
+- **Apprentissage (une phrase, avec vos mots)** : `COPY . .` copie le dossier du build vers le dossier de travail de l'image et `ENTRYPOINT` lance toujours le script en premier avec le `CMD` comme argument
 
 ### Échange n° 2
 
