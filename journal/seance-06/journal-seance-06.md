@@ -38,7 +38,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 |---|---|---|---|---|
 | 22:20 | 1 | Run the first containers (`hello-world`, `php -v`, `php -m`, `docker images`, `docker ps -a`); Run `composer install` and `tests/modeles.php` inside containers; Fill the journal | None | |
 | 22:54 | 2 | Create `docker/apache.conf` and `docker/entrypoint.sh`; Fill the blanks in `Dockerfile`; Create `.dockerignore`; `docker build -t pret-materiel .` then run it on port 8080; Fill the journal | Comprendre les instructions du `Dockerfile` (`sed -ri`, `--from`, `COPY . .`, `ENTRYPOINT` et `CMD`) | Request an explanation of each instruction |
-| | 3 | | | |
+| 00:11 | 3 | Write `docker-compose.yml`; Make `config/config.php` read `DB_FILE` with `getenv()`; Test `docker compose up --build`, a loan kept across `down` and `up`, then `down -v`; Fill the journal | None | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -110,7 +110,9 @@ Instructions du `Dockerfile` (les trous à remplir sont `php`, `public`, `applic
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : 
+> - La configuration vient de l'environnement pour que la même image puisse tourner partout (ma machine, un conteneur, un autre serveur) avec des valeurs différentes sans modifier le code ni reconstruire l'image. Les fichiers versionnés ne contiennent alors aucun chemin ni mot de passe propre à une machine
+> - `docker compose down` arrête et supprime les conteneurs et le réseau mais garde les volumes, donc la base reste. `docker compose down -v` supprime aussi les volumes, donc la base disparaît et l'entrée la recrée au démarrage suivant (observé dans les logs)
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
@@ -126,13 +128,13 @@ Instructions du `Dockerfile` (les trous à remplir sont `php`, `public`, `applic
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | `/` répond 200 et `/equipements/3` affiche "Disponible" | Oui |
+| Logs du premier démarrage : création de la base | "Première exécution : création de la base" puis "Base créée : 4 équipements" | Oui |
+| Logs d'un second démarrage : pas de recréation | Aucun message de création dans les logs après `down` puis `up` | Oui |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | Prêt de `RP-003` créé (303 vers `/equipements/3`, état "Prêté"), toujours présent après `down` et `up` | Oui |
+| `docker compose down -v` puis `docker compose up` : état de la base | Message de création affiché à nouveau, `RP-003` de nouveau "Disponible" | Oui |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | `/`, `/equipements` et `/equipements/1` répondent 200, `/equipements/999` répond 404 | Oui |
+| `php tests/modeles.php` sur la machine hôte | 23/23 vérifications réussies | Oui |
 
 ---
 
