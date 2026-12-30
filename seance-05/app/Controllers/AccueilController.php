@@ -1,10 +1,9 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
 use App\Models\Equipement;
 
-class AccueilController extends Controller
+class AccueilController
 {
     public function index(): void
     {
@@ -17,6 +16,6 @@ class AccueilController extends Controller
             $counts[$etat] = $total;
         }
 
-        $this->vue('accueil', ['counts' => $counts], 'Accueil');
+        afficher('accueil', ['counts' => $counts], 'Accueil');
     }
 }
