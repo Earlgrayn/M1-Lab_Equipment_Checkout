@@ -33,7 +33,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 10:02 | 1 | Create the folder structure from the TP; Fill `Database.php` and `Equipement.php` (+ my own `idParReference()`, previously `getEquipementIdFromRef`); Fill the journal | None | |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -45,6 +45,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
 > Réponse :
+> - `static`: la méthode appartient à la classe et non à un objet donc on peut l'appeler directement comme `Equipement::trouver(3)` sans faire de `new`. Une méthode `static` n'a pas de `$this` puisqu'il n'y a aucun objet derrière
+> - connexion dans une propriété statique: la propriété `static` est partagée par toute la classe et existe une seule fois par requête donc `Database::connexion()` ouvre le PDO au premier appel (`self::$pdo === null`) et renvoie le même ensuite. Chaque modèle peut s'en servir sans ouvrir une nouvelle connexion ni se passer un objet
+> - `self::` VS `$this->`: `self::` désigne la classe elle-même alors que `$this->` désigne l'objet actuel et ne marche que dans une méthode d'instance
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
