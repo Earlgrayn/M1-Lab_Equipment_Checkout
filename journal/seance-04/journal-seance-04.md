@@ -36,7 +36,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 10:02 | 1 | Create the folder structure from the TP; Fill `Database.php` and `Equipement.php` (+ my own `idParReference()`, previously `getEquipementIdFromRef`); Fill the journal | None | |
 | 10:29 | 2 | Fill `autoload.php` and `public/index.php`; Move `config.php` into `config/`; Update `init.php` to use `Database::connexion()`; Test the autoloader with a temporary `essai.php` (deleted after); Fill the journal | `use` VS `require` : comment PHP retrouve le fichier d'une classe | Request a simple explanation on how `spl_autoload_register` and `namespace` work together |
 | 11:10 | 3 | Fill `Request`, `Controller`, `Router`, the three controllers and `Pret`; Fill `config/routes.php` and `app/helpers.php`; Move the views to `app/Views/` (`$chemin` now given by `vue()` instead of `chemin_courant()` in `layout.php`); Delete `src/` and `templates/`; Test every route from séance 3; Fill the journal | None | |
-| | 4 | | | |
+| 12:19 | 4 | Fill `tests/modeles.php` with a temporary db inside `tests/tmp/`; Make `DB_FILE` overridable in `config.php`; Fill the journal | Supprimer la base temporaire à la fin (SQLite garde le fichier ouvert sous Windows) | Remettre `Database::$pdo` à `null` avec `ReflectionProperty` avant le `unlink` |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -64,6 +64,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
 > Réponse :
+> Tout ce qui dépend d'une vraie requête HTTP: le routeur (`Router`), les contrôleurs (redirections, codes 404/405/409, sessions et messages flash) et les vues (le HTML affiché, `layout.php`). Le script appelle seulement les méthodes des modèles qui ne demandent que la base de données, alors que ces parties lisent `$_SERVER`, `$_GET`, `$_POST` et `$_SESSION` et envoient des en-têtes, donc elles ne s'exécutent que pendant une requête (navigateur ou `curl`)
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -75,7 +76,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
+| Nombre de vérifications écrites et nombre réussies | 21 écrites et 21 réussies (code de sortie 0) | Oui |
 | `grep -rn "Database" app/Controllers app/Views` | | |
 | `grep -rnE "echo|<html|<div" app/Models` | | |
 | `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
