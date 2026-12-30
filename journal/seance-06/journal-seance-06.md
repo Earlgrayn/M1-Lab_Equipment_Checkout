@@ -40,7 +40,7 @@ Notez le résultat de `docker --version` et de `docker run hello-world`, ou le m
 | 22:54 | 2 | Create `docker/apache.conf` and `docker/entrypoint.sh`; Fill the blanks in `Dockerfile`; Create `.dockerignore`; `docker build -t pret-materiel .` then run it on port 8080; Fill the journal | Comprendre les instructions du `Dockerfile` (`sed -ri`, `--from`, `COPY . .`, `ENTRYPOINT` et `CMD`) | Request an explanation of each instruction |
 | 00:11 | 3 | Write `docker-compose.yml`; Make `config/config.php` read `DB_FILE` with `getenv()`; Test `docker compose up --build`, a loan kept across `down` and `up`, then `down -v`; Fill the journal | None | |
 | 00:25 | 4 | Run experiment A (with volume, `down -v`, without volume, volume restored); `docker volume inspect`; Fill the journal | None | |
-| | 5 | | | |
+| 00:43 | 5 | Run experiment B; `docker history pret-materiel` and `docker images`; Fill the journal | None | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -120,7 +120,7 @@ Instructions du `Dockerfile` (les trous à remplir sont `php`, `public`, `applic
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+> Réponse : `COPY . .` copie tout le projet, donc n'importe quelle modification de code (une vue par exemple) change cette couche et invalide toutes celles qui viennent après. Si `COPY composer...` et `RUN composer install` étaient après, `composer install` serait relancé à chaque modification de code même quand les dépendances n'ont pas changé
 
 ---
 
@@ -145,9 +145,15 @@ Instructions du `Dockerfile` (les trous à remplir sont `php`, `public`, `applic
   - Avec `down -v` : le volume est supprimé, l'entrée affiche "Première exécution : création de la base" puis "Base créée : 4 équipements" et la base est revenue à l'état initial (le prêt a disparu)
   - Sans volume : le prêt est présent tant que le conteneur existe, mais après `down` puis `up -d` il a disparu et le message de création s'affiche à nouveau
   - Volume rétabli ensuite, fichier Compose identique à l'original
-- **Expérience B : durée de la 2e construction sans modification** :
+- **Expérience B : durée de la 2e construction sans modification** : environ 1,4 s, toutes les instructions du `Dockerfile` sont reprises du cache (`CACHED`)
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
+  - Vue modifiée (`app/Views/accueil.php`) : seules `COPY . .` et les instructions qui la suivent sont recalculées (`composer dump-autoload`, la copie de `entrypoint.sh` et son `chmod`), environ 3 s
+  - `composer.json` modifié : tout est recalculé à partir de `COPY composer.json composer.lock ./`, donc `composer install` aussi, environ 10 s
+  - Dans les deux cas les instructions qui précèdent (image de base, Apache, `apt-get`, Composer, `WORKDIR`) restent en cache
 - **Expérience B : taille de l'image et couche la plus lourde** :
+  - `docker images` indique 775 MB sur disque pour `pret-materiel` (196 MB de contenu compressé)
+  - La couche la plus lourde fait 365 MB, c'est un `apt-get` de l'image de base `php:8.3-apache` qui n'est pas dans mon `Dockerfile`
+  - Ma couche la plus lourde est `apt-get install git unzip` avec 38 MB, alors que `composer install` ajoute seulement 492 kB et `COPY . .` 168 kB
 
 ---
 
